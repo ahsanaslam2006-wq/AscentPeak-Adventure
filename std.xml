@@ -1,0 +1,17 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Registration>
+    <stu1>
+        <id>101</id>
+        <age>18</age>
+        <name>Ahmed khan</name>
+        <course>Web Development</course>
+        <college>Aptech</college>
+
+<subjects>
+    <subject>HTML</subject>
+    <subject>JavaScript</subject>
+</subjects>
+
+    </stu1>
+</Registration>

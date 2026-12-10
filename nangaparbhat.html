@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nanga Parbat (8,126 m) | AscentPeak Adventures</title>
+  <link rel="shortcut icon" href="logo1.png" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    html {
+      scroll-padding-top: 110px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f4f7fb;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ===== Responsive Navbar ===== */
+    .custom-nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .navbar-nav .nav-link {
+      transition: all 0.3s ease-in-out;
+      padding-left: 15px !important;
+      padding-right: 15px !important;
+      color: #fff !important;
+    }
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #0dcaf0 !important;
+    }
+    .dropdown-menu {
+      background-color: #212529 !important;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .dropdown-item {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .dropdown-item:hover {
+      background-color: #0dcaf0 !important;
+      color: #000 !important;
+    }
+
+    @media (max-width: 991.98px) {
+      .custom-nav-container {
+        width: 94% !important;
+        border-radius: 16px !important;
+        padding: 10px 18px !important;
+      }
+      .navbar-collapse {
+        margin-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        padding-top: 10px;
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+      .navbar-nav .dropdown-menu {
+        border: none;
+        padding-left: 15px;
+        background-color: rgba(255, 255, 255, 0.04) !important;
+        border-radius: 8px;
+        margin-bottom: 6px;
+      }
+    }
+    @media (min-width: 992px) {
+      .navbar .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0;
+      }
+    }
+    @media (max-width: 420px) {
+      .navbar-brand span {
+        font-size: 0.92rem !important;
+      }
+      .navbar-brand img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    /* ===== Hero Carousel ===== */
+    .page-carousel-item {
+      position: relative;
+      height: 82vh;
+      min-height: 460px;
+      max-height: 720px;
+      background-color: #0b1320;
+    }
+
+    .page-carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .page-carousel-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 19, 32, 0.85) 0%, rgba(11, 19, 32, 0.32) 55%, rgba(2, 132, 199, 0.18) 100%);
+    }
+
+    .page-carousel-text {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 68px;
+      z-index: 2;
+      color: #ffffff;
+    }
+
+    .page-carousel-text h1,
+    .page-carousel-text h2 {
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .page-carousel-text p {
+      max-width: 620px;
+      color: #e2e8f0;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      text-align: justify;
+    }
+
+    .btn-cyan-pill {
+      background-color: #0284c7;
+      color: #ffffff;
+      font-weight: 600;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-cyan-pill:hover {
+      background-color: #0369a1;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 767px) {
+      .page-carousel-item {
+        height: 68vh;
+        min-height: 400px;
+      }
+
+      .page-carousel-text {
+        bottom: 52px;
+      }
+
+      .page-carousel-text h1,
+      .page-carousel-text h2 {
+        font-size: 1.75rem;
+      }
+    }
+
+    /* ===== Nanga Parbat Body Styling ===== */
+    .hasan1 {
+      background-color: #f1f5f9;
+      padding-top: 30px;
+      padding-bottom: 40px;
+    }
+    .hasan2 {
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin: 0px;
+    }
+    .hasan3 {
+      color: #cbd5e1;
+      margin: 0px 4px;
+    }
+    .hasan4 {
+      color: #0284c7;
+    }
+    .hasan5 {
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 50px;
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .hasan5:hover {
+      background-color: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+    .hasan6 {
+      background-color: #0dcaf0;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 50px;
+      display: inline-block;
+    }
+    .hasan7 {
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 32px;
+      line-height: 1.25;
+      margin-top: 14px;
+      margin-bottom: 14px;
+    }
+    .hasan8 {
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: justify;
+      margin-bottom: 12px;
+    }
+    .hasan9 {
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+    .hasan10 {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .hasan9:hover .hasan10 {
+      transform: scale(1.06);
+    }
+
+    .hasan11 {
+      background-color: #ffffff;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+    .hasan12 {
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 30px;
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+    .hasan13 {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      height: 100%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hasan13:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(2, 132, 199, 0.15);
+      background-color: #ffffff;
+    }
+    .hasan14 {
+      background-color: #0f172a;
+      color: #0dcaf0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 50px;
+      display: inline-block;
+    }
+    .hasan15 {
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 19px;
+      margin-top: 14px;
+      margin-bottom: 12px;
+    }
+    .hasan16 {
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: justify;
+      margin: 0px;
+    }
+
+    .hasan17 {
+      background-color: #ffffff;
+      padding-top: 10px;
+      padding-bottom: 40px;
+    }
+    .hasan18 {
+      background-color: #020617;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.25);
+    }
+    .hasan19 {
+      background-color: #0dcaf0;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 50px;
+      display: inline-block;
+    }
+    .hasan20 {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 1.25;
+      margin-top: 16px;
+      margin-bottom: 14px;
+    }
+    .hasan21 {
+      color: #cbd5e1;
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: justify;
+      margin: 0px;
+    }
+
+    .hasan22 {
+      background-color: #f1f5f9;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+    .hasan23 {
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 30px;
+      line-height: 1.25;
+      margin-top: 14px;
+      margin-bottom: 14px;
+    }
+    .hasan24 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .hasan25 {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hasan25:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(2, 132, 199, 0.15);
+    }
+    .hasan26 {
+      color: #0284c7;
+      font-weight: 800;
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+    .hasan27 {
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 0px;
+    }
+
+    .hasan28 {
+      background-color: #ffffff;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+    .hasan29 {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 22px;
+      height: 100%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hasan29:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(2, 132, 199, 0.15);
+      background-color: #ffffff;
+    }
+    .hasan30 {
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    .hasan31 {
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: justify;
+      margin-bottom: 12px;
+    }
+    .hasan32 {
+      color: #0284c7;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 0px;
+    }
+
+    .hasan33 {
+      background-color: #f1f5f9;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+    .hasan34 {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .hasan35 {
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .hasan36 {
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: justify;
+      margin: 0px;
+    }
+
+    /* ===== Instagram Social Showcase Section ===== */
+    .instagram-section {
+      background-color: #ffffff;
+      border-top: 1px solid rgba(2, 132, 199, 0.18);
+      padding: 3.5rem 0;
+      margin-top: 1rem;
+    }
+    .insta-sidebar {
+      border-right: 1px solid rgba(2, 132, 199, 0.25);
+      padding-right: 1.5rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 991.98px) {
+      .insta-sidebar {
+        border-right: none;
+        border-bottom: 1px solid rgba(2, 132, 199, 0.25);
+        padding-right: 0;
+        padding-bottom: 1.25rem;
+        margin-bottom: 1.5rem;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .insta-icon {
+      font-size: 1.5rem;
+      color: #0284c7;
+      line-height: 1;
+    }
+    .insta-label {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0c3559;
+      margin-top: 0.65rem;
+      margin-bottom: 0.2rem;
+    }
+    .insta-handle {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0284c7;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .insta-handle:hover {
+      color: #0369a1;
+      text-decoration: underline;
+    }
+    .gallery-wrapper {
+      position: relative;
+    }
+    .gallery-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 991.98px) {
+      .gallery-track {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 575.98px) {
+      .gallery-track {
+        grid-template-columns: 1fr;
+      }
+    }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4 / 4.3;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      background-color: #e2e8f0;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.8), transparent);
+      color: #ffffff;
+      padding: 1.5rem 0.85rem 0.65rem;
+      font-size: 0.8rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .gallery-item:hover .gallery-caption {
+      opacity: 1;
+    }
+    .carousel-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #0284c7;
+      border-radius: 4px;
+      background-color: #0284c7;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+    }
+    .carousel-nav-btn:hover {
+      background-color: #0369a1;
+      border-color: #0369a1;
+    }
+    .carousel-nav-btn:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+    .carousel-nav-prev {
+      left: 12px;
+    }
+    .carousel-nav-next {
+      right: 12px;
+    }
+
+    /* ===== Responsive Footer Styling ===== */
+    .footer-sky-heading {
+      color: #0284c7 !important;
+      letter-spacing: 0.6px;
+    }
+    .social-icons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      text-decoration: none !important;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .icon-whatsapp { color: #25D366; }
+    .icon-facebook { color: #1877F2; }
+    .icon-instagram { color: #E4405F; }
+    .icon-twitter { color: #1DA1F2; }
+    .icon-youtube { color: #FF0000; }
+
+    .social-icon-btn:hover {
+      transform: translateY(-3px);
+      background-color: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff !important;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+    }
+
+    footer a {
+      transition: color 0.2s ease;
+    }
+    footer a:hover {
+      color: #0284c7 !important;
+      text-decoration: underline !important;
+    }
+    @media (max-width: 767.98px) {
+      footer {
+        text-align: center;
+      }
+      .social-icons-row {
+        justify-content: center;
+      }
+      footer .ratio {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Responsive Navbar ===== -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top my-3">
+    <div class="container custom-nav-container bg-dark rounded-pill px-4 py-2 shadow-lg align-items-center">
+      <a class="navbar-brand d-flex align-items-center text-decoration-none m-0" href="Home.html">
+        <img src="meinlogo1.jpeg" alt="Logo" width="30" height="30" class="me-2 object-fit-contain rounded-circle">
+        <span class="fw-bold fs-6 text-white">AscentPeak <span class="text-info">Adventures</span></span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="Home.html">Home</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="expeditions.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expeditions</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="expeditions.html#overview">Mountaineering Overview</a></li>
+              <li><a class="dropdown-item text-white" href="gear-techniques.html">Gear Techniques</a></li>
+              <li><a class="dropdown-item text-white" href="BOOKTRIP.html">Book Trips</a></li>
+              <li><a class="dropdown-item text-white" href="Blog.html">Blog</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#types">Types &amp; Styles</a></li>
+              <li><a class="dropdown-item text-white" href="mountain.diffulty.html">Mountain Difficulties</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#sheltering">Sheltering</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#hazards">Hazards</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" aria-current="page" href="gallery.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Gallery</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="k2.html">K2 Mountain</a></li>
+              <li><a class="dropdown-item text-white" href="Kangchenjunga.html">Kangchenjunga Mountain</a></li>
+              <li><a class="dropdown-item text-white" href="nangaparbhat.html">Nanga Parbat</a></li>
+              <li><a class="dropdown-item text-white" href="everest.html">Mount Everest</a></li>
+              <li><a class="dropdown-item text-white" href="Gasherbrum.html">Gasherbrum Massif</a></li>
+              <li><a class="dropdown-item text-white" href="latest developements.html">Latest Developments</a></li>
+              <li><a class="dropdown-item text-white" href="news.html">Mountain News</a></li>
+              <li><a class="dropdown-item text-white" href="technology.html">Equipment &amp; Technology</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="about-us.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">About Us</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="GENERAL GUIDELINES.html">General Guidelines</a></li>
+              <li><a class="dropdown-item text-white" href="sitemap.html">SiteMap</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="contact-us.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Contact Us</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="Complain.html">Complain</a></li>
+              <li><a class="dropdown-item text-white" href="Home.html#faq">FAQ</a></li>
+              <li><a class="dropdown-item text-white" href="Complain.html?tab=feedback#feedbackSection">FeedBack</a></li>
+              <li><a class="dropdown-item text-white" href="Registration.html">Registration</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="d-lg-none text-secondary small mt-2 pt-2 border-top border-secondary">
+          <span class="text-white me-1">Visitors:</span> <span class="fw-bold text-info">10,234</span>
+        </div>
+      </div>
+
+      <div class="d-none d-lg-flex align-items-center text-secondary small">
+        <span class="text-white me-1">Visitors:</span> <span class="fw-bold text-info">10,234</span>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div id="contactHeroCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#contactHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#contactHeroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#contactHeroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-bs-target="#contactHeroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        <button type="button" data-bs-target="#contactHeroCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+      </div>
+
+      <div class="carousel-inner">
+        <div class="carousel-item active page-carousel-item">
+          <img src="slide1.jpg" alt="Nanga Parbat" onerror="this.style.display='none'">
+          <div class="page-carousel-shade"></div>
+          <div class="page-carousel-text">
+            <div class="container">
+              <h1 class="display-5 mb-2">Nanga Parbat (8,126 m)</h1>
+              <p class="mb-3">Standing as the western anchor of the entire Himalayan chain above the Indus River valley, Nanga Parbat boasts the highest vertical mountain face on Earth—the colossal 4,600-meter Rupal Wall.</p>
+              <a href="#explore" class="btn btn-cyan-pill">Explore The 3 Great Faces</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item page-carousel-item">
+          <img src="slide2.webp" alt="Book a Mountain Expedition" onerror="this.style.display='none'">
+          <div class="page-carousel-shade"></div>
+          <div class="page-carousel-text">
+            <div class="container">
+              <h2 class="display-5 mb-2">BOOK A TRIP</h2>
+              <p class="mb-3">Reserve your spot on structured mountain climbs, seasonal treks, and guided alpine routes.</p>
+              <a href="BOOKTRIP.html" class="btn btn-cyan-pill">Book a Trip</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item page-carousel-item">
+          <img src="slide3.webp" alt="Climber Registration Portal" onerror="this.style.display='none'">
+          <div class="page-carousel-shade"></div>
+          <div class="page-carousel-text">
+            <div class="container">
+              <h2 class="display-5 mb-2">CLIMBER REGISTRATION</h2>
+              <p class="mb-3">Register your climber profile to stay updated on upcoming climbs, preparation guides, and dates.</p>
+              <a href="Registration.html" class="btn btn-cyan-pill">Register Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item page-carousel-item">
+          <img src="slide4.webp" alt="Expeditions and Gear Guidance" onerror="this.style.display='none'">
+          <div class="page-carousel-shade"></div>
+          <div class="page-carousel-text">
+            <div class="container">
+              <h2 class="display-5 mb-2">EXPEDITIONS &amp; GEAR</h2>
+              <p class="mb-3">Check route options, difficulty grades, and equipment tips before your next ascent.</p>
+              <a href="expeditions.html" class="btn btn-cyan-pill">Explore Expeditions</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item page-carousel-item">
+          <img src="slide5.webp" alt="AscentPeak Support Desk" onerror="this.style.display='none'">
+          <div class="page-carousel-shade"></div>
+          <div class="page-carousel-text">
+            <div class="container">
+              <h2 class="display-5 mb-2">DIRECT SUPPORT</h2>
+              <p class="mb-3">Send your message straight to our inbox or connect through our booking and registration pages.</p>
+              <a href="about-us.html" class="btn btn-cyan-pill">About Us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#contactHeroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#contactHeroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <section class="hasan1">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <p class="hasan2">
+              <a href="Home.html" class="text-decoration-none text-secondary">HOME</a> <span class="hasan3">/</span> <a href="gallery.html" class="text-decoration-none text-secondary">GALLERY</a> <span class="hasan3">/</span> <span class="hasan4">NANGA PARBAT</span>
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="k2.html" class="hasan5">
+                ← Prev: K2
+              </a>
+              <a href="Kangchenjunga.html" class="hasan5">
+                Next: Kangchenjunga →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-5 align-items-center shadow-lg p-3 bg-white rounded-4">
+        <div class="col-12 col-lg-6">
+          <span class="hasan6">
+            GEOGRAPHIC ISOLATION &amp; SCALE
+          </span>
+          <h2 class="hasan7">
+            7,000 Meters of Relief Above the Indus Gorge
+          </h2>
+          <p class="hasan8">
+            Unlike other 8,000-meter peaks surrounded by high plateaus, Nanga Parbat rises abruptly out of deep, arid valleys in Diamer and Astore. Just 25 kilometers away, the Indus River flows at roughly 1,100 meters, creating one of the most dramatic elevation gradients anywhere on the planet.
+          </p>
+          <p class="hasan8">
+            In Kashmiri and Shina, Nanga Parbat translates to "Naked Mountain," referring to its sheer rocky south and west flanks that are too steep to hold heavy winter snowpacks.
+          </p>
+        </div>
+        <div class="col-12 col-lg-6 mt-4 mt-lg-0">
+          <div class="hasan9">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80" class="hasan10" alt="Nanga Parbat">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hasan11" id="explore">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <span class="hasan6">
+            THREE MASSIVE ASPECTS
+          </span>
+          <h2 class="hasan12">
+            The Three Faces of Nanga Parbat
+          </h2>
+          <p class="hasan8">
+            Each side of the mountain offers a completely different approach valley and climbing challenge.
+          </p>
+        </div>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-12 col-md-6 col-lg-4 mt-3">
+          <div class="hasan13">
+            <span class="hasan14">
+              SOUTH SIDE | 4,600 M WALL
+            </span>
+            <h4 class="hasan15">
+              The Rupal Face
+            </h4>
+            <p class="hasan16">
+              Rising 4,600 vertical meters above the Rupal Valley basecamp (3,550 m), this is the tallest mountain face in the world. First climbed in 1970 by Reinhold and Gunther Messner, its steep ice gullies and granite ribs represent extreme big-wall alpinism.
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mt-3">
+          <div class="hasan13">
+            <span class="hasan14">
+              WEST SIDE | KINSHOFER ROUTE
+            </span>
+            <h4 class="hasan15">
+              The Diamir Face
+            </h4>
+            <p class="hasan16">
+              Approached from Chilas and Bunar Valley, the Diamir Face hosts the modern standard Kinshofer Route. Climbers ascend steep rock pitches up the Kinshofer Wall at 6,000 meters before traversing high snowfields toward the summit trapezoid.
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mt-3">
+          <div class="hasan13">
+            <span class="hasan14">
+              NORTH SIDE | FAIRY MEADOWS
+            </span>
+            <h4 class="hasan15">
+              The Rakhiot Flank
+            </h4>
+            <p class="hasan16">
+              Towering above the pine forests of Fairy Meadows and Beyal Camp, the Rakhiot side was the stage for Hermann Buhl's legendary 41-hour solo summit push without supplemental oxygen on July 3, 1953.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTRA SECTION 1 : KILLER MOUNTAIN -->
+  <section class="hasan22">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-12 col-lg-6">
+          <span class="hasan6">
+            WHY IT IS CALLED KILLER MOUNTAIN
+          </span>
+          <h2 class="hasan23">
+            The Deadliest Reputation in the Himalayas
+          </h2>
+          <p class="hasan8">
+            Before its first successful ascent in 1953, Nanga Parbat had already claimed 31 lives. The 1934 German expedition, the 1937 avalanche that buried 16 climbers at Camp IV, and several failed winter attempts gave it the terrifying title of Killer Mountain.
+          </p>
+          <p class="hasan8">
+            Today, with better weather forecasting, fixed ropes, and experienced local guides, the success rate has improved a lot. Still, avalanches, rockfall on the Kinshofer Wall, and sudden storms make it one of the most dangerous 8000ers in the world.
+          </p>
+        </div>
+        <div class="col-12 col-lg-6 mt-4 mt-lg-0">
+          <div class="hasan24">
+            <div class="hasan25">
+              <h3 class="hasan26">31</h3>
+              <p class="hasan27">Lives Lost Before First Summit</p>
+            </div>
+            <div class="hasan25">
+              <h3 class="hasan26">1937</h3>
+              <p class="hasan27">Deadliest Avalanche - 16 Climbers Buried</p>
+            </div>
+            <div class="hasan25">
+              <h3 class="hasan26">1953</h3>
+              <p class="hasan27">First Summit By Hermann Buhl</p>
+            </div>
+            <div class="hasan25">
+              <h3 class="hasan26">2016</h3>
+              <p class="hasan27">First Winter Ascent Completed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTRA SECTION 2 : TREKKING + EXPEDITION INFO -->
+  <section class="hasan28">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <span class="hasan6">
+            TREK &amp; EXPEDITION GUIDE
+          </span>
+          <h2 class="hasan23">
+            How to Visit Nanga Parbat - Trek or Expedition?
+          </h2>
+        </div>
+      </div>
+      <div class="row mt-4">
+        <div class="col-12 col-md-6 col-lg-4 mt-3">
+          <div class="hasan29">
+            <h4 class="hasan30">Fairy Meadows Trek</h4>
+            <p class="hasan31">The most famous and easy way to see Nanga Parbat. Jeep ride from Raikot Bridge to Tato Village, then 3-4 hours trek to Fairy Meadows. Best for families and beginners.</p>
+            <p class="hasan32"><b>Duration:</b> 3-4 Days | <b>Best Time:</b> May - Oct</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mt-3">
+          <div class="hasan29">
+            <h4 class="hasan30">Rupal Face Base Camp Trek</h4>
+            <p class="hasan31">Trek to the base of the world's tallest mountain wall. Starting from Tarashing Village in Astore, this trek offers close-up views of the 4,600m Rupal Face.</p>
+            <p class="hasan32"><b>Duration:</b> 5-6 Days | <b>Best Time:</b> June - Sept</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mt-3">
+          <div class="hasan29">
+            <h4 class="hasan30">Full Summit Expedition</h4>
+            <p class="hasan31">A serious 45-50 days expedition via Diamir Face / Kinshofer Route. Requires high-altitude experience, technical climbing skills, and strong physical fitness.</p>
+            <p class="hasan32"><b>Duration:</b> 45-50 Days | <b>Best Time:</b> June - July</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTRA SECTION 3 : FAQ -->
+  <section class="hasan33">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 text-center">
+          <span class="hasan6">
+            COMMON QUESTIONS
+          </span>
+          <h2 class="hasan23">
+            Frequently Asked Questions About Nanga Parbat
+          </h2>
+        </div>
+      </div>
+      <div class="row mt-4 justify-content-center">
+        <div class="col-12 col-lg-8">
+          <div class="hasan34">
+            <h4 class="hasan35">Q: Why is Nanga Parbat called Killer Mountain?</h4>
+            <p class="hasan36">Because before its first summit, it had killed more climbers than any other 8000m peak. Avalanches and extreme weather made early attempts extremely deadly.</p>
+          </div>
+          <div class="hasan34">
+            <h4 class="hasan35">Q: Can beginners trek to Nanga Parbat Base Camp?</h4>
+            <p class="hasan36">Yes, the Fairy Meadows trek is beginner-friendly and does not require technical climbing. A local guide is recommended for safety.</p>
+          </div>
+          <div class="hasan34">
+            <h4 class="hasan35">Q: What is the best time to visit Fairy Meadows?</h4>
+            <p class="hasan36">May to October is the best time. June to August offers lush green meadows, while September to October offers clear views and fewer crowds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hasan17">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="hasan18">
+            <span class="hasan19">
+              JULY 3, 1953 | SOLO LEGEND
+            </span>
+            <h2 class="hasan20">
+              Hermann Buhl's 41-Hour Solo Push
+            </h2>
+            <p class="hasan21">
+              Setting out alone from Camp V at 6,900 meters at 2:00 AM, Austrian climber Hermann Buhl traversed the long Silver Saddle and rocky summit ridge without bottled oxygen, reaching the 8,126-meter peak at 7:00 PM. Forced to bivouac standing upright on a narrow rock ledge at 8,000 meters overnight, he descended safely the following evening — creating one of mountaineering's most celebrated solo feats.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Instagram Social Showcase Section (Above Footer) ===== -->
+  <section class="instagram-section" aria-label="Instagram Gallery">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-12 col-lg-2">
+          <div class="insta-sidebar">
+            <div>
+              <i class="bi bi-instagram insta-icon" aria-hidden="true"></i>
+              <div class="insta-label">FOLLOW US ON<br class="d-none d-lg-inline"> INSTAGRAM</div>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="insta-handle">@AscentPeak Adventures</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-10">
+          <div class="gallery-wrapper">
+            <button type="button" class="carousel-nav-btn carousel-nav-prev" id="galleryPrevBtn" aria-label="Previous photos">
+              <i class="bi bi-chevron-left fs-5"></i>
+            </button>
+
+            <div class="gallery-track" id="galleryTrack"></div>
+
+            <button type="button" class="carousel-nav-btn carousel-nav-next" id="galleryNextBtn" aria-label="Next photos">
+              <i class="bi bi-chevron-right fs-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Responsive Footer ===== -->
+  <footer class="bg-dark text-white pt-5 pb-3">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Our Journey</h5>
+          <p class="small text-white mb-4">
+            AscentPeak Adventures began with a passion to conquer the highest peaks and share professional mountaineering knowledge worldwide. We connect climbers with safe trails, expert training, and real-time tracking solutions.
+          </p>
+
+          <div class="footer-follow-box">
+            <h6 class="text-uppercase fw-bold mb-3 footer-sky-heading">Follow This Accounts</h6>
+            <div class="social-icons-row">
+              <a href="https://wa.me/923272511789" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-whatsapp" aria-label="WhatsApp" title="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-facebook" aria-label="Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-instagram" aria-label="Instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-twitter" aria-label="Twitter" title="Twitter">
+                <i class="fa-brands fa-twitter"></i>
+              </a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-youtube" aria-label="YouTube" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Quick Links</h5>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="Home.html" class="text-decoration-none text-white">Home</a></li>
+            <li class="mb-2"><a href="expeditions.html" class="text-decoration-none text-white">Expeditions</a></li>
+            <li class="mb-2"><a href="gallery.html" class="text-decoration-none text-white">Gallery</a></li>
+            <li class="mb-2"><a href="about-us.html" class="text-decoration-none text-white">About Us</a></li>
+            <li class="mb-2"><a href="contact-us.html" class="text-decoration-none text-white">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Contact Us &amp; Location</h5>
+          <p class="small text-white mb-1"><strong>Phone:</strong> <a href="https://wa.me/923272511789" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-white">+92 3272511789</a></p>
+          <p class="small text-white mb-1"><strong>Email:</strong> <a href="mailto:ascentpeakadventure123@gmail.com" class="text-decoration-none text-white">ascentpeakadventure123@gmail.com</a></p>
+          <p class="small text-white mb-2"><strong>Location:</strong> Aptech Scheme 33, Karachi</p>
+          <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm mt-2">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.664448557545!2d67.1325!3d24.9121!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDU0JzQzLjYiTiA2N8KwMDcnNTcuMCJF!5e0!3m2!1sen!2spk!4v1620000000000!5m2!1sen!2spk" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-12">
+          <hr class="border-secondary my-3">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <h6 class="text-info fw-bold text-uppercase mb-0">Sub Pages:</h6>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="sitemap.html" class="text-decoration-none text-light small">Sitemap</a>
+              <a href="timeline-details.html" class="text-decoration-none text-light small">Timeline Details</a>
+              <a href="gear-techniques.html" class="text-decoration-none text-light small">Gear &amp; Techniques</a>
+              <a href="latest developements.html" class="text-decoration-none text-light small">Latest Developments</a>
+              <a href="GENERAL GUIDELINES.html" class="text-decoration-none text-light small">General Guidelines</a>
+              <a href="Blog.html" class="text-decoration-none text-light small">Blog</a>
+              <a href="mountain.diffulty.html" class="text-decoration-none text-light small">Mountain Difficulties</a>
+              <a href="BOOKTRIP.html" class="text-decoration-none text-light small">Book a Trip</a>
+              <a href="Registration.html" class="text-decoration-none text-light small">Registration</a>
+              <a href="Complain.html?tab=feedback#feedbackSection" class="text-decoration-none text-light small">Feedback</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-secondary my-4">
+
+      <div class="row align-items-center">
+        <div class="col-12 col-md-6 text-center text-md-start small text-white mb-2 mb-md-0">
+          <span id="live-ticker">Loading Live Time...</span>
+        </div>
+        <div class="col-12 col-md-6 text-center text-md-end small text-info">
+          Branch: <span class="fw-bold text-white">Scheme 33 Campus</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Desktop par main dropdown parent link par click karne se uska page khulega
+    document.querySelectorAll('.navbar .nav-link.dropdown-toggle').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (window.innerWidth >= 992) {
+          const targetUrl = this.getAttribute('href');
+          if (targetUrl && targetUrl !== '#') {
+            window.location.href = targetUrl;
+          }
+        }
+      });
+    });
+
+    // Footer Live Pakistan Date & Time Ticker
+    function updateLiveTicker() {
+      const now = new Date();
+      const options = {
+        timeZone: 'Asia/Karachi',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      };
+      const pakistanDateTime = now.toLocaleString('en-US', options);
+      const tickerElement = document.getElementById('live-ticker');
+      if (tickerElement) {
+        tickerElement.innerText = `CURRENT DATE & TIME: ${pakistanDateTime} | Pakistan Standard Time`;
+      }
+    }
+    updateLiveTicker();
+    setInterval(updateLiveTicker, 1000);
+
+    // Follow Us On Instagram Gallery Carousel
+    document.addEventListener('DOMContentLoaded', () => {
+      const galleryPhotos = [
+        {
+          url: 'https://images.pexels.com/photos/869258/pexels-photo-869258.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Climbers ascending a steep snow and ice ridge'
+        },
+        {
+          url: 'https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Jagged snow-covered ice mountain peaks at sunrise'
+        },
+        {
+          url: 'https://images.pexels.com/photos/2398220/pexels-photo-2398220.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'High-altitude base camp pitched on deep snow'
+        },
+        {
+          url: 'https://images.pexels.com/photos/2437299/pexels-photo-2437299.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Mountaineer pushing toward the frozen summit'
+        },
+        {
+          url: 'https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Glacier ice walls and winter alpine terrain'
+        },
+        {
+          url: 'https://images.pexels.com/photos/1687845/pexels-photo-1687845.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Night expedition camp under snowy peaks'
+        }
+      ];
+
+      let currentGalleryIndex = 0;
+      const galleryTrack = document.getElementById('galleryTrack');
+      const prevBtn = document.getElementById('galleryPrevBtn');
+      const nextBtn = document.getElementById('galleryNextBtn');
+
+      if (!galleryTrack || !prevBtn || !nextBtn) return;
+
+      function getVisibleCount() {
+        if (window.innerWidth < 576) return 1;
+        if (window.innerWidth < 992) return 2;
+        return 4;
+      }
+
+      function renderGallery() {
+        const visibleCount = getVisibleCount();
+        galleryTrack.innerHTML = '';
+
+        for (let i = 0; i < visibleCount; i++) {
+          const photoIndex = (currentGalleryIndex + i) % galleryPhotos.length;
+          const photo = galleryPhotos[photoIndex];
+
+          const item = document.createElement('div');
+          item.className = 'gallery-item';
+          item.innerHTML = `
+            <img src="${photo.url}" alt="${photo.caption}" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x650/0284c7/ffffff?text=Alpine+Ascents'">
+            <div class="gallery-caption">${photo.caption}</div>
+          `;
+          galleryTrack.appendChild(item);
+        }
+      }
+
+      prevBtn.addEventListener('click', () => {
+        currentGalleryIndex = (currentGalleryIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+        renderGallery();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        currentGalleryIndex = (currentGalleryIndex + 1) % galleryPhotos.length;
+        renderGallery();
+      });
+
+      window.addEventListener('resize', renderGallery);
+      renderGallery();
+    });
+  </script>
+</body>
+</html>

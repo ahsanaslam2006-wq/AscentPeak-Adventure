@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Trip | AscentPeak Adventures</title>
+
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="shortcut icon" href="logo1.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.8 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #0284c7, #38bdf8);
+      --primary-gradient-hover: linear-gradient(135deg, #0369a1, #0ea5e9);
+      --text-dark: #1e293b;
+      --text-muted: #526071;
+      --section-light: #f8fafc;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .btn-gradient {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Unified Gradient Button Style */
+    .btn-gradient {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #ffffff !important;
+      border: none;
+      border-radius: 4px;
+      padding: 13px 34px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn-gradient:hover,
+    .btn-gradient:focus {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.38);
+      color: #ffffff !important;
+    }
+
+    /* 1. Hero Banner Section */
+    .hero-banner {
+      position: relative;
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.42), rgba(15, 23, 42, 0.52)),
+        url('campspic.jpg'),
+        url('https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      padding: 80px 20px;
+    }
+
+    .hero-content h1 {
+      color: #ffffff;
+      font-size: clamp(2.25rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+    }
+
+    /* 2. Breadcrumb Bar */
+    .breadcrumb-strip {
+      background-color: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 0;
+    }
+
+    .breadcrumb-strip .breadcrumb {
+      margin-bottom: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .breadcrumb-strip .breadcrumb-item a {
+      color: #0284c7;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .breadcrumb-strip .breadcrumb-item a:hover {
+      color: #0369a1;
+      text-decoration: underline;
+    }
+
+    .breadcrumb-strip .breadcrumb-item.active {
+      color: #475569;
+    }
+
+    /* 3. 3-Column Registration Options Section */
+    .registration-section {
+      padding: 72px 0 80px;
+      background-color: #ffffff;
+    }
+
+    .section-heading {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    .section-divider {
+      width: 64px;
+      height: 3px;
+      background: var(--primary-gradient);
+      margin: 0 auto 22px;
+      border-radius: 2px;
+    }
+
+    .reg-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .reg-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.11);
+    }
+
+    .reg-card-img-wrap {
+      position: relative;
+      height: 245px;
+      overflow: hidden;
+    }
+
+    .reg-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .reg-card:hover .reg-card-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .reg-card-body {
+      padding: 28px 24px 32px;
+      text-align: center;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .reg-card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .reg-card-text {
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* 4. Mid-Page Gradient Banner */
+    .gradient-callout-banner {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #ffffff;
+      padding: 68px 20px;
+      text-align: center;
+    }
+
+    .gradient-callout-banner h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .gradient-callout-banner p {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .gradient-callout-banner .btn-gradient {
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+
+    /* 5. Blog Carousel Slider Section */
+    .blog-slider-section {
+      padding: 76px 0;
+      background-color: var(--section-light);
+    }
+
+    .blog-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+      height: 100%;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+    }
+
+    .blog-card-body {
+      padding: 22px 22px 26px;
+    }
+
+    .blog-date {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #0284c7;
+      margin-bottom: 8px;
+    }
+
+    .blog-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      text-decoration: none;
+      display: block;
+    }
+
+    .blog-title:hover {
+      color: #0284c7;
+    }
+
+    .blog-excerpt {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .custom-carousel-wrapper {
+      position: relative;
+      padding: 0 42px;
+    }
+
+    .custom-carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+      z-index: 5;
+      cursor: pointer;
+    }
+
+    .custom-carousel-btn:hover {
+      background: var(--primary-gradient);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .custom-carousel-prev {
+      left: 0;
+    }
+
+    .custom-carousel-next {
+      right: 0;
+    }
+
+    /* 6. Climber Testimonials Section */
+    .testimonial-slider-section {
+      padding: 76px 0 84px;
+      background-color: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .testimonial-box {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 36px 28px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .testimonial-quote-icon {
+      font-size: 2rem;
+      color: #0284c7;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-text {
+      font-size: 1.08rem;
+      font-style: italic;
+      line-height: 1.8;
+      color: #334155;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-author {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .testimonial-expedition {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #0284c7;
+    }
+
+    .carousel-indicators [data-bs-target] {
+      background-color: #0284c7;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    @media (max-width: 576px) {
+      .hero-banner {
+        min-height: 360px;
+      }
+      .custom-carousel-wrapper {
+        padding: 0 28px;
+      }
+      .custom-carousel-btn {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    /* Mountain Climbing FAQ Section */
+    .mc-faq-section {
+      background-color: #f8fafc;
+      padding: 60px 20px;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      box-sizing: border-box;
+    }
+
+    .mc-faq-section *,
+    .mc-faq-section *::before,
+    .mc-faq-section *::after {
+      box-sizing: border-box;
+    }
+
+    .mc-faq-card {
+      max-width: 1180px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 65px 60px 75px;
+      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05);
+    }
+
+    .mc-faq-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 55px;
+    }
+
+    .mc-faq-subtitle {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748b;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .mc-faq-title {
+      font-size: 34px;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0 0 14px;
+      line-height: 1.25;
+    }
+
+    .mc-faq-desc {
+      font-size: 14.5px;
+      color: #64748b;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .mc-faq-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.35fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .mc-faq-left-sub {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .mc-faq-left-title {
+      font-size: 25px;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0 0 14px;
+      line-height: 1.3;
+    }
+
+    .mc-faq-left-desc {
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.65;
+      margin: 0 0 26px;
+    }
+
+    .mc-faq-btn {
+      display: inline-block;
+      background-color: #0284c7;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      padding: 12px 26px;
+      border-radius: 7px;
+      transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .mc-faq-btn:hover {
+      background-color: #0369a1;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
+    }
+
+    .mc-faq-accordion {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #f8fafc;
+    }
+
+    .mc-faq-item {
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .mc-faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .mc-faq-question {
+      width: 100%;
+      background-color: #f8fafc;
+      border: none;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mc-faq-q-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mc-faq-q-icon {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 50%;
+      background-color: #64748b;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mc-faq-q-text {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #334155;
+      line-height: 1.4;
+      transition: color 0.25s ease;
+    }
+
+    .mc-faq-chevron {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      color: #334155;
+      transition: transform 0.3s ease, color 0.25s ease;
+    }
+
+    .mc-faq-question:hover {
+      background-color: #0284c7;
+    }
+
+    .mc-faq-question:hover .mc-faq-q-text,
+    .mc-faq-question:hover .mc-faq-chevron {
+      color: #ffffff;
+    }
+
+    .mc-faq-question:hover .mc-faq-q-icon {
+      background-color: #ffffff;
+      color: #0284c7;
+    }
+
+    .mc-faq-item.active .mc-faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .mc-faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      background-color: #ffffff;
+      transition: max-height 0.35s ease;
+    }
+
+    .mc-faq-answer-inner {
+      padding: 16px 20px 18px 58px;
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.65;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    @media (max-width: 900px) {
+      .mc-faq-card {
+        padding: 45px 30px;
+      }
+
+      .mc-faq-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .mc-faq-section {
+        padding: 35px 14px;
+      }
+
+      .mc-faq-card {
+        padding: 35px 18px;
+        border-radius: 14px;
+      }
+
+      .mc-faq-title {
+        font-size: 26px;
+      }
+
+      .mc-faq-left-title {
+        font-size: 22px;
+      }
+
+      .mc-faq-question {
+        padding: 14px 14px;
+      }
+
+      .mc-faq-answer-inner {
+        padding: 14px 16px 16px 16px;
+      }
+    }
+
+    /* Instagram Social Showcase Section */
+    .instagram-section {
+      background-color: #ffffff;
+      border-top: 1px solid rgba(2, 132, 199, 0.18);
+      padding: 3.5rem 0;
+      margin-top: 2rem;
+    }
+
+    .insta-sidebar {
+      border-right: 1px solid rgba(2, 132, 199, 0.25);
+      padding-right: 1.5rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (max-width: 991.98px) {
+      .insta-sidebar {
+        border-right: none;
+        border-bottom: 1px solid rgba(2, 132, 199, 0.25);
+        padding-right: 0;
+        padding-bottom: 1.25rem;
+        margin-bottom: 1.5rem;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .insta-icon {
+      font-size: 1.5rem;
+      color: #0284c7;
+      line-height: 1;
+    }
+
+    .insta-label {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0c3559;
+      margin-top: 0.65rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .insta-handle {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0284c7;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .insta-handle:hover {
+      color: #0369a1;
+      text-decoration: underline;
+    }
+
+    .gallery-wrapper {
+      position: relative;
+    }
+
+    .gallery-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 991.98px) {
+      .gallery-track {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .gallery-track {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4 / 4.3;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      background-color: #e2e8f0;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.8), transparent);
+      color: #ffffff;
+      padding: 1.5rem 0.85rem 0.65rem;
+      font-size: 0.8rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .gallery-item:hover .gallery-caption {
+      opacity: 1;
+    }
+
+    .carousel-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #0284c7;
+      border-radius: 4px;
+      background-color: #0284c7;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+    }
+
+    .carousel-nav-btn:hover {
+      background-color: #0369a1;
+      border-color: #0369a1;
+    }
+
+    .carousel-nav-btn:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+
+    .carousel-nav-prev {
+      left: 12px;
+    }
+
+    .carousel-nav-next {
+      right: 12px;
+    }
+
+    /* ===== Responsive Navbar ===== */
+    .custom-nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar-nav .nav-link {
+      transition: all 0.3s ease-in-out;
+      padding-left: 15px !important;
+      padding-right: 15px !important;
+      color: #fff !important;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #0dcaf0 !important;
+    }
+
+    .dropdown-menu {
+      background-color: #212529 !important;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .dropdown-item {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .dropdown-item:hover {
+      background-color: #0dcaf0 !important;
+      color: #000 !important;
+    }
+
+    @media (max-width: 991.98px) {
+      .custom-nav-container {
+        width: 94% !important;
+        border-radius: 16px !important;
+        padding: 10px 18px !important;
+      }
+
+      .navbar-collapse {
+        margin-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        padding-top: 10px;
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+
+      .navbar-nav .dropdown-menu {
+        border: none;
+        padding-left: 15px;
+        background-color: rgba(255, 255, 255, 0.04) !important;
+        border-radius: 8px;
+        margin-bottom: 6px;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .navbar .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .navbar-brand span {
+        font-size: 0.92rem !important;
+      }
+
+      .navbar-brand img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    /* ===== Responsive Footer Styling ===== */
+    .footer-sky-heading {
+      color: #0284c7 !important;
+      letter-spacing: 0.6px;
+    }
+
+    .social-icons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      text-decoration: none !important;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .icon-whatsapp { color: #25D366; }
+    .icon-facebook { color: #1877F2; }
+    .icon-instagram { color: #E4405F; }
+    .icon-twitter { color: #1DA1F2; }
+    .icon-youtube { color: #FF0000; }
+
+    .social-icon-btn:hover {
+      transform: translateY(-3px);
+      background-color: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff !important;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+    }
+
+    footer a {
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: #0284c7 !important;
+      text-decoration: underline !important;
+    }
+
+    @media (max-width: 767.98px) {
+      footer {
+        text-align: center;
+      }
+
+      .social-icons-row {
+        justify-content: center;
+      }
+
+      footer .ratio {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Responsive Navbar ===== -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top my-3">
+    <div class="container custom-nav-container bg-dark rounded-pill px-4 py-2 shadow-lg align-items-center">
+      <a class="navbar-brand d-flex align-items-center text-decoration-none m-0" href="Home.html">
+        <img src="meinlogo1.jpeg" alt="Logo" width="30" height="30" class="me-2 object-fit-contain rounded-circle">
+        <span class="fw-bold fs-6 text-white">AscentPeak <span class="text-info">Adventures</span></span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="Home.html">Home</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" aria-current="page" href="expeditions.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expeditions</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="expeditions.html#overview">Mountaineering Overview</a></li>
+              <li><a class="dropdown-item text-white" href="gear-techniques.html">Gear Techniques</a></li>
+              <li><a class="dropdown-item text-white" href="BOOKTRIP.html">Book Trips</a></li>
+              <li><a class="dropdown-item text-white" href="Blog.html">Blog</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#types">Types &amp; Styles</a></li>
+              <li><a class="dropdown-item text-white" href="mountain.diffulty.html">Mountain Difficulties</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#sheltering">Sheltering</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#hazards">Hazards</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="gallery.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Gallery</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="k2.html">K2 Mountain</a></li>
+              <li><a class="dropdown-item text-white" href="Kangchenjunga.html">Kangchenjunga Mountain</a></li>
+              <li><a class="dropdown-item text-white" href="nangaparbhat.html">Nanga Parbat</a></li>
+              <li><a class="dropdown-item text-white" href="everest.html">Mount Everest</a></li>
+              <li><a class="dropdown-item text-white" href="latest developements.html">Latest Developments</a></li>
+              <li><a class="dropdown-item text-white" href="news.html">Mountain News</a></li>
+              <li><a class="dropdown-item text-white" href="technology.html">Equipment &amp; Technology</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="about-us.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">About Us</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="GENERAL GUIDELINES.html">General Guidelines</a></li>
+              <li><a class="dropdown-item text-white" href="sitemap.html">SiteMap</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="contact-us.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Contact Us</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="Complain.html">Complain</a></li>
+              <li><a class="dropdown-item text-white" href="Home.html#faq">FAQ</a></li>
+              <li><a class="dropdown-item text-white" href="Complain.html?tab=feedback#feedbackSection">FeedBack</a></li>
+              <li><a class="dropdown-item text-white" href="Registration.html">Registration</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="d-lg-none text-secondary small mt-2 pt-2 border-top border-secondary">
+          <span class="text-white me-1">Visitors:</span> <span class="fw-bold text-info">10,234</span>
+        </div>
+      </div>
+
+      <div class="d-none d-lg-flex align-items-center text-secondary small">
+        <span class="text-white me-1">Visitors:</span> <span class="fw-bold text-info">10,234</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. Hero Banner Section -->
+  <section class="hero-banner">
+    <div class="hero-content container">
+      <h1>Book a Trip</h1>
+      <a href="Registration.html" class="btn-gradient">Register</a>
+    </div>
+  </section>
+
+  <!-- 2. Breadcrumb Links -->
+  <nav class="breadcrumb-strip" aria-label="breadcrumb">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="Home.html">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page"><a href="Registration.html">Registration Selection</a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- 3. 3-Column Registration Options Grid -->
+  <section class="registration-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-heading">Select Your Adventure</h2>
+        <div class="section-divider"></div>
+        <p class="text-muted mx-auto" style="max-width: 680px;">
+          Choose the expedition category below to begin your online registration process. Our team will review your application and guide you through every step of preparation.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="reg-card">
+            <div class="reg-card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
+                alt="Mountaineering and High Altitude Climbing"
+                onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=Mountaineering'"
+              />
+            </div>
+            <div class="reg-card-body">
+              <div>
+                <h3 class="reg-card-title">Mountaineering &amp; Climbing</h3>
+                <p class="reg-card-text">
+                  Register for our world-renowned Seven Summits expeditions, Denali, Mount Rainier, Cascade alpine climbs, and high-altitude glacier training courses.
+                </p>
+              </div>
+              <div>
+                <a href="Registration.html" class="btn-gradient">Register</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="reg-card">
+            <div class="reg-card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80"
+                alt="International Trekking and Hiking"
+                onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=Trekking'"
+              />
+            </div>
+            <div class="reg-card-body">
+              <div>
+                <h3 class="reg-card-title">Trekking &amp; Hiking</h3>
+                <p class="reg-card-text">
+                  Embark on iconic cultural and high-mountain treks including Everest Base Camp, Kilimanjaro, Patagonia, and the Peruvian Andes with expert guides.
+                </p>
+              </div>
+              <div>
+                <a href="Registration.html" class="btn-gradient">Register</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="reg-card">
+            <div class="reg-card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=900&q=80"
+                alt="Custom and Private Guided Expeditions"
+                onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=Custom+Trips'"
+              />
+            </div>
+            <div class="reg-card-body">
+              <div>
+                <h3 class="reg-card-title">Private &amp; Custom Trips</h3>
+                <p class="reg-card-text">
+                  Tailor an exclusive mountain climb, ski mountaineering tour, or family trekking itinerary designed around your personal schedule and objectives.
+                </p>
+              </div>
+              <div>
+                <a href="Registration.html" class="btn-gradient">Register</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Mid-Page Gradient Banner -->
+  <section class="gradient-callout-banner">
+    <div class="container">
+      <h2>Not Sure Which Trip Is Right For You?</h2>
+      <p>
+        Our experienced expedition coordinators are ready to discuss your climbing background, fitness goals, and gear requirements to match you with the ideal mountain adventure.
+      </p>
+      <a href="contact-us.html" class="btn-gradient">Contact Our Team</a>
+    </div>
+  </section>
+
+  <!-- 5. Blog Slider Section -->
+  <section class="blog-slider-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-heading">Latest From the Blog</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="custom-carousel-wrapper">
+        <div id="blogCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+
+            <div class="carousel-item active">
+              <div class="row g-4">
+                <div class="col-12 col-md-4">
+                  <article class="blog-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80"
+                      alt="Everest Base Camp Dispatch"
+                      onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=Expedition+Blog'"
+                    />
+                    <div class="blog-card-body">
+                      <span class="blog-date">Expedition Dispatch</span>
+                      <a href="Blog.html" class="blog-title">High Camp Acclimatization &amp; Glacier Strategy</a>
+                      <p class="blog-excerpt">
+                        Our lead guides share essential insights on pacing, hydration, and high-altitude camp routines before summit push.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <article class="blog-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=800&q=80"
+                      alt="Denali Gear Preparation"
+                      onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=Gear+Guide'"
+                    />
+                    <div class="blog-card-body">
+                      <span class="blog-date">Gear &amp; Training</span>
+                      <a href="gear-techniques.html" class="blog-title">Essential Layering Systems for Sub-Zero Peaks</a>
+                      <p class="blog-excerpt">
+                        Learn how to build a versatile alpine clothing system built to withstand extreme winds and sudden mountain storms.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <article class="blog-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80"
+                      alt="Mount Rainier Summit"
+                      onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=Summit+Story'"
+                    />
+                    <div class="blog-card-body">
+                      <span class="blog-date">Cascade Climbs</span>
+                      <a href="mountain.diffulty.html" class="blog-title">Preparing for Your First Glaciated Peak</a>
+                      <p class="blog-excerpt">
+                        From crampon technique to rope team travel, discover what to expect during our 6-day Mountaineering Course.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="row g-4">
+                <div class="col-12 col-md-4">
+                  <article class="blog-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=800&q=80"
+                      alt="Kilimanjaro Lemosho Route"
+                      onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=Kilimanjaro'"
+                    />
+                    <div class="blog-card-body">
+                      <span class="blog-date">Africa Expeditions</span>
+                      <a href="expeditions.html" class="blog-title">Why the Lemosho Route Offers Superior Acclimatization</a>
+                      <p class="blog-excerpt">
+                        Explore the scenic western approach to Uhuru Peak and why gradual elevation gain boosts summit success.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <article class="blog-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=80"
+                      alt="Aconcagua Expedition"
+                      onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=South+America'"
+                    />
+                    <div class="blog-card-body">
+                      <span class="blog-date">South America</span>
+                      <a href="GENERAL GUIDELINES.html" class="blog-title">Training Milestones for Aconcagua &amp; 6,000m Peaks</a>
+                      <p class="blog-excerpt">
+                        A 16-week endurance and weighted pack conditioning blueprint designed by our senior expedition leaders.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <article class="blog-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=80"
+                      alt="Leave No Trace"
+                      onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=Stewardship'"
+                    />
+                    <div class="blog-card-body">
+                      <span class="blog-date">Mountain Stewardship</span>
+                      <a href="latest developements.html" class="blog-title">Sustainable Guiding &amp; Base Camp Conservation</a>
+                      <p class="blog-excerpt">
+                        How our teams partner with local communities to protect fragile alpine ecosystems worldwide.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <button class="custom-carousel-btn custom-carousel-prev" type="button" data-bs-target="#blogCarousel" data-bs-slide="prev" aria-label="Previous Blog Posts">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="custom-carousel-btn custom-carousel-next" type="button" data-bs-target="#blogCarousel" data-bs-slide="next" aria-label="Next Blog Posts">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="Blog.html" class="btn-gradient">More From the Blog</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Second Slider: Climber Reviews & Expedition Accolades -->
+  <section class="testimonial-slider-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-heading">Climber Experiences</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="custom-carousel-wrapper">
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+
+            <div class="carousel-item active">
+              <div class="testimonial-box">
+                <div class="testimonial-quote-icon">
+                  <i class="fa-solid fa-quote-left"></i>
+                </div>
+                <p class="testimonial-text">
+                  “From the moment I completed my registration to standing on the summit at sunrise, the logistics, safety standards, and encouragement from the guides were unmatched. Every camp ran like clockwork.”
+                </p>
+                <div class="testimonial-author">Michael R.</div>
+                <div class="testimonial-expedition">Everest Base Camp &amp; Lobuche Peak Expedition</div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="testimonial-box">
+                <div class="testimonial-quote-icon">
+                  <i class="fa-solid fa-quote-left"></i>
+                </div>
+                <p class="testimonial-text">
+                  “The pre-trip gear consultations and training advice made all the difference. Having world-class guides who prioritize safety and teamwork turned a lifelong dream into reality.”
+                </p>
+                <div class="testimonial-author">Sarah T.</div>
+                <div class="testimonial-expedition">Mount Rainier 6-Day Mountaineering Course</div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="testimonial-box">
+                <div class="testimonial-quote-icon">
+                  <i class="fa-solid fa-quote-left"></i>
+                </div>
+                <p class="testimonial-text">
+                  “An unforgettable journey through the Andes. The attention to detail during booking, acclimatization schedules, and camp comfort exceeded every expectation.”
+                </p>
+                <div class="testimonial-author">David &amp; Elena K.</div>
+                <div class="testimonial-expedition">Ausangate &amp; Machu Picchu High Trek</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="carousel-indicators position-static mt-4 mb-0">
+            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+          </div>
+        </div>
+
+        <button class="custom-carousel-btn custom-carousel-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev" aria-label="Previous Testimonial">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="custom-carousel-btn custom-carousel-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next" aria-label="Next Testimonial">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mountain Climbing FAQ Section Start -->
+  <section id="faq" class="mc-faq-section">
+    <div class="mc-faq-card">
+      <div class="mc-faq-header">
+        <span class="mc-faq-subtitle">F.A.Q</span>
+        <h2 class="mc-faq-title">AscentPeak Adventures</h2>
+        <p class="mc-faq-desc">
+          Everything you need to know about preparing for high-altitude treks, essential climbing gear, safety protocols, and guided mountain expeditions.
+        </p>
+      </div>
+
+      <div class="mc-faq-grid">
+        <div class="mc-faq-left">
+          <span class="mc-faq-left-sub">Need More Details?</span>
+          <h3 class="mc-faq-left-title">Have Any Questions?</h3>
+          <p class="mc-faq-left-desc">
+            Planning your first summit or a custom group expedition? Reach out to our experienced mountain guides for personalized advice and itinerary planning.
+          </p>
+          <a href="contact-us.html" class="mc-faq-btn">Contact us</a>
+        </div>
+
+        <div class="mc-faq-accordion">
+          <div class="mc-faq-item">
+            <button class="mc-faq-question" type="button" aria-expanded="false">
+              <span class="mc-faq-q-left">
+                <span class="mc-faq-q-icon">?</span>
+                <span class="mc-faq-q-text">What fitness level is required for high-altitude climbing?</span>
+              </span>
+              <svg class="mc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="mc-faq-answer">
+              <div class="mc-faq-answer-inner">
+                For beginner treks up to 4,000 meters, good cardiovascular stamina and regular hiking practice are sufficient. For technical peaks above 5,000 meters, we recommend 8–12 weeks of endurance, leg strength, and weighted pack training prior to your expedition.
+              </div>
+            </div>
+          </div>
+
+          <div class="mc-faq-item">
+            <button class="mc-faq-question" type="button" aria-expanded="false">
+              <span class="mc-faq-q-left">
+                <span class="mc-faq-q-icon">?</span>
+                <span class="mc-faq-q-text">Is technical mountaineering gear provided or rented?</span>
+              </span>
+              <svg class="mc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="mc-faq-answer">
+              <div class="mc-faq-answer-inner">
+                All group safety equipment—including ropes, carabiners, ice screws, and expedition tents—is provided. Personal technical gear such as crampons, ice axes, harnesses, and mountaineering boots can be rented directly at our base camp outfitter.
+              </div>
+            </div>
+          </div>
+
+          <div class="mc-faq-item">
+            <button class="mc-faq-question" type="button" aria-expanded="false">
+              <span class="mc-faq-q-left">
+                <span class="mc-faq-q-icon">?</span>
+                <span class="mc-faq-q-text">How do you manage altitude sickness during expeditions?</span>
+              </span>
+              <svg class="mc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="mc-faq-answer">
+              <div class="mc-faq-answer-inner">
+                Every itinerary includes built-in acclimatization days following the "climb high, sleep low" principle. Our certified guides monitor blood oxygen saturation daily and carry supplemental oxygen and comprehensive medical kits on every ascent.
+              </div>
+            </div>
+          </div>
+
+          <div class="mc-faq-item">
+            <button class="mc-faq-question" type="button" aria-expanded="false">
+              <span class="mc-faq-q-left">
+                <span class="mc-faq-q-icon">?</span>
+                <span class="mc-faq-q-text">What is the best season to book a mountain expedition?</span>
+              </span>
+              <svg class="mc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="mc-faq-answer">
+              <div class="mc-faq-answer-inner">
+                Spring (April to June) and Autumn (September to November) offer the clearest skies, stable wind windows, and optimal snow conditions for high-altitude summits. Summer expeditions are also available for northern Karakoram and Alpine peaks.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Social Showcase Section (Above Footer) -->
+  <section class="instagram-section" aria-label="Instagram Gallery">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-12 col-lg-2">
+          <div class="insta-sidebar">
+            <div>
+              <i class="bi bi-instagram insta-icon" aria-hidden="true"></i>
+              <div class="insta-label">FOLLOW US ON<br class="d-none d-lg-inline"> INSTAGRAM</div>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="insta-handle">@AscentPeak Adventures</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-10">
+          <div class="gallery-wrapper">
+            <button type="button" class="carousel-nav-btn carousel-nav-prev" id="galleryPrevBtn" aria-label="Previous photos">
+              <i class="bi bi-chevron-left fs-5"></i>
+            </button>
+
+            <div class="gallery-track" id="galleryTrack"></div>
+
+            <button type="button" class="carousel-nav-btn carousel-nav-next" id="galleryNextBtn" aria-label="Next photos">
+              <i class="bi bi-chevron-right fs-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Responsive Footer ===== -->
+  <footer class="bg-dark text-white pt-5 pb-3">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Our Journey</h5>
+          <p class="small text-white mb-4">
+            AscentPeak Adventures began with a passion to conquer the highest peaks and share professional mountaineering knowledge worldwide. We connect climbers with safe trails, expert training, and real-time tracking solutions.
+          </p>
+
+          <div class="footer-follow-box">
+            <h6 class="text-uppercase fw-bold mb-3 footer-sky-heading">Follow This Accounts</h6>
+            <div class="social-icons-row">
+              <a href="https://wa.me/923272511789" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-whatsapp" aria-label="WhatsApp" title="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-facebook" aria-label="Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-instagram" aria-label="Instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-twitter" aria-label="Twitter" title="Twitter">
+                <i class="fa-brands fa-twitter"></i>
+              </a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-youtube" aria-label="YouTube" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Quick Links</h5>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="Home.html" class="text-decoration-none text-white">Home</a></li>
+            <li class="mb-2"><a href="expeditions.html" class="text-decoration-none text-white">Expeditions</a></li>
+            <li class="mb-2"><a href="gallery.html" class="text-decoration-none text-white">Gallery</a></li>
+            <li class="mb-2"><a href="about-us.html" class="text-decoration-none text-white">About Us</a></li>
+            <li class="mb-2"><a href="contact-us.html" class="text-decoration-none text-white">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Contact Us &amp; Location</h5>
+          <p class="small text-white mb-1"><strong>Phone:</strong> <a href="https://wa.me/923272511789" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-white">+92 3272511789</a></p>
+          <p class="small text-white mb-1"><strong>Email:</strong> <a href="mailto:ascentpeakadventure123@gmail.com" class="text-decoration-none text-white">ascentpeakadventure123@gmail.com</a></p>
+          <p class="small text-white mb-2"><strong>Location:</strong> Aptech Scheme 33, Karachi</p>
+          <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm mt-2">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.664448557545!2d67.1325!3d24.9121!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDU0JzQzLjYiTiA2N8KwMDcnNTcuMCJF!5e0!3m2!1sen!2spk!4v1620000000000!5m2!1sen!2spk" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-12">
+          <hr class="border-secondary my-3">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <h6 class="text-info fw-bold text-uppercase mb-0">Sub Pages:</h6>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="sitemap.html" class="text-decoration-none text-light small">Sitemap</a>
+              <a href="timeline-details.html" class="text-decoration-none text-light small">Timeline Details</a>
+              <a href="gear-techniques.html" class="text-decoration-none text-light small">Gear &amp; Techniques</a>
+              <a href="latest developements.html" class="text-decoration-none text-light small">Latest Developments</a>
+              <a href="GENERAL GUIDELINES.html" class="text-decoration-none text-light small">General Guidelines</a>
+              <a href="Blog.html" class="text-decoration-none text-light small">Blog</a>
+              <a href="mountain.diffulty.html" class="text-decoration-none text-light small">Mountain Difficulties</a>
+              <a href="BOOKTRIP.html" class="text-decoration-none text-light small">Book a Trip</a>
+              <a href="Registration.html" class="text-decoration-none text-light small">Registration</a>
+              <a href="Complain.html?tab=feedback#feedbackSection" class="text-decoration-none text-light small">Feedback</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-secondary my-4">
+
+      <div class="row align-items-center">
+        <div class="col-12 col-md-6 text-center text-md-start small text-white mb-2 mb-md-0">
+          <span id="live-ticker">Loading Live Time...</span>
+        </div>
+        <div class="col-12 col-md-6 text-center text-md-end small text-info">
+          Branch: <span class="fw-bold text-white">Scheme 33 Campus</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function updateLiveTicker() {
+      const now = new Date();
+      const options = {
+        timeZone: 'Asia/Karachi',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      };
+      const pakistanDateTime = now.toLocaleString('en-US', options);
+      const tickerElement = document.getElementById('live-ticker');
+      if (tickerElement) {
+        tickerElement.innerText = `CURRENT DATE & TIME: ${pakistanDateTime} | Pakistan Standard Time`;
+      }
+    }
+
+    updateLiveTicker();
+    setInterval(updateLiveTicker, 1000);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.navbar .nav-link.dropdown-toggle').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (window.innerWidth >= 992) {
+            const targetUrl = this.getAttribute('href');
+            if (targetUrl && targetUrl !== '#') {
+              window.location.href = targetUrl;
+            }
+          }
+        });
+      });
+
+      const faqItems = document.querySelectorAll(".mc-faq-item");
+      faqItems.forEach((item) => {
+        const questionBtn = item.querySelector(".mc-faq-question");
+        const answerBox = item.querySelector(".mc-faq-answer");
+
+        questionBtn.addEventListener("click", () => {
+          const isOpen = item.classList.contains("active");
+
+          faqItems.forEach((otherItem) => {
+            otherItem.classList.remove("active");
+            otherItem.querySelector(".mc-faq-question").setAttribute("aria-expanded", "false");
+            otherItem.querySelector(".mc-faq-answer").style.maxHeight = null;
+          });
+
+          if (!isOpen) {
+            item.classList.add("active");
+            questionBtn.setAttribute("aria-expanded", "true");
+            answerBox.style.maxHeight = answerBox.scrollHeight + "px";
+          }
+        });
+      });
+
+      const galleryPhotos = [
+        {
+          url: 'https://images.pexels.com/photos/869258/pexels-photo-869258.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Climbers ascending a steep snow and ice ridge'
+        },
+        {
+          url: 'https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Jagged snow-covered ice mountain peaks at sunrise'
+        },
+        {
+          url: 'https://images.pexels.com/photos/2398220/pexels-photo-2398220.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'High-altitude base camp pitched on deep snow'
+        },
+        {
+          url: 'https://images.pexels.com/photos/2437299/pexels-photo-2437299.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Mountaineer pushing toward the frozen summit'
+        },
+        {
+          url: 'https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Glacier ice walls and winter alpine terrain'
+        },
+        {
+          url: 'https://images.pexels.com/photos/1687845/pexels-photo-1687845.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Night expedition camp under snowy peaks'
+        }
+      ];
+
+      let currentGalleryIndex = 0;
+      const galleryTrack = document.getElementById('galleryTrack');
+      const prevBtn = document.getElementById('galleryPrevBtn');
+      const nextBtn = document.getElementById('galleryNextBtn');
+
+      if (!galleryTrack || !prevBtn || !nextBtn) return;
+
+      function getVisibleCount() {
+        if (window.innerWidth < 576) return 1;
+        if (window.innerWidth < 992) return 2;
+        return 4;
+      }
+
+      function renderGallery() {
+        const visibleCount = getVisibleCount();
+        galleryTrack.innerHTML = '';
+
+        for (let i = 0; i < visibleCount; i++) {
+          const photoIndex = (currentGalleryIndex + i) % galleryPhotos.length;
+          const photo = galleryPhotos[photoIndex];
+
+          const item = document.createElement('div');
+          item.className = 'gallery-item';
+          item.innerHTML = `
+            <img src="${photo.url}" alt="${photo.caption}" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x650/0284c7/ffffff?text=Alpine+Ascents'">
+            <div class="gallery-caption">${photo.caption}</div>
+          `;
+          galleryTrack.appendChild(item);
+        }
+      }
+
+      prevBtn.addEventListener('click', () => {
+        currentGalleryIndex = (currentGalleryIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+        renderGallery();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        currentGalleryIndex = (currentGalleryIndex + 1) % galleryPhotos.length;
+        renderGallery();
+      });
+
+      window.addEventListener('resize', renderGallery);
+      renderGallery();
+    });
+  </script>
+
+  <!-- Bootstrap 5.3.8 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

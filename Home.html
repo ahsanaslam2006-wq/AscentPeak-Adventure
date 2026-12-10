@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon" href="logo1.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>AscentPeak Adventures | HOME</title>
+    <style>
+        html {
+            scroll-padding-top: 110px;
+            scroll-behavior: smooth;
+        }
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Smooth scroll offset for fixed navbar if added later */
+        #feedbackSection {
+            scroll-margin-top: 100px;
+            transition: box-shadow 0.35s ease, transform 0.35s ease;
+        }
+
+        /* Highlight effect when opened via FeedBack link */
+        #feedbackSection.fb-opened {
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.35), 0 14px 34px rgba(2, 132, 199, 0.14);
+        }
+
+        .custom-nav-container {
+            max-width: 1050px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .navbar-nav .nav-link {
+            transition: all 0.3s ease-in-out;
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+            color: #fff !important;
+        }
+        .navbar-nav .nav-link:hover, 
+        .navbar-nav .nav-link.active {
+            color: #0dcaf0 !important;
+        }
+        .dropdown-menu {
+            background-color: #212529 !important;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .dropdown-item {
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .dropdown-item:hover {
+            background-color: #0dcaf0 !important;
+            color: #000 !important;
+        }
+
+        /* ===== Responsive Navbar & Hero Breakpoints ===== */
+        @media (max-width: 991.98px) {
+            .custom-nav-container {
+                width: 94% !important;
+                border-radius: 16px !important;
+                padding: 10px 18px !important;
+            }
+            .navbar-collapse {
+                margin-top: 12px;
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+                padding-top: 10px;
+                max-height: 75vh;
+                overflow-y: auto;
+            }
+            .navbar-nav .dropdown-menu {
+                border: none;
+                padding-left: 15px;
+                background-color: rgba(255, 255, 255, 0.04) !important;
+                border-radius: 8px;
+                margin-bottom: 6px;
+            }
+        }
+        @media (min-width: 992px) {
+            .navbar .nav-item.dropdown:hover .dropdown-menu {
+                display: block;
+                margin-top: 0;
+            }
+        }
+        @media (max-width: 420px) {
+            .navbar-brand span {
+                font-size: 0.92rem !important;
+            }
+            .navbar-brand img {
+                width: 24px;
+                height: 24px;
+            }
+        }
+
+        /* ===== Experts & Mountains Responsive Carousel ===== */
+        .experts-section {
+            background-color: #f6f6f4;
+            padding: 70px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .experts-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .experts-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .experts-title {
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0;
+        }
+        .experts-arrows {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .expert-nav-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid #cfcfcd;
+            background-color: transparent;
+            color: #333333;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .expert-nav-btn:hover {
+            background-color: #0284c7;
+            color: #ffffff;
+            border-color: #0284c7;
+        }
+        .experts-slider-window {
+            width: 100%;
+            overflow: hidden;
+        }
+        .experts-slider-track {
+            display: flex;
+            gap: 20px;
+            transition: transform 0.45s ease-in-out;
+        }
+        .expert-card {
+            flex: 0 0 calc((100% - 60px) / 4);
+            min-width: 0;
+            text-align: center;
+        }
+        .expert-clickable {
+            cursor: pointer;
+        }
+        .expert-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 340px;
+            border-radius: 14px;
+            overflow: hidden;
+            background-color: #e5e7eb;
+            margin-bottom: 14px;
+        }
+        .expert-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .expert-card:hover .expert-img-wrap img {
+            transform: scale(1.04);
+        }
+        .expert-overlay-badge {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(2, 132, 199, 0.92);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            white-space: nowrap;
+        }
+        .expert-clickable:hover .expert-overlay-badge {
+            opacity: 1;
+        }
+        .expert-caption {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1f2937;
+            line-height: 1.4;
+            margin: 0 auto;
+            max-width: 220px;
+        }
+        .expert-clickable:hover .expert-caption {
+            color: #0284c7;
+        }
+
+        /* Custom Expert Modal Styling */
+        .expert-modal-img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .expert-modal-text {
+            font-size: 0.96rem;
+            line-height: 1.8;
+            color: #334155;
+            text-align: justify;
+        }
+
+        @media (max-width: 991.98px) {
+            .expert-card {
+                flex: 0 0 calc((100% - 20px) / 2);
+            }
+            .expert-img-wrap {
+                height: 300px;
+            }
+        }
+        @media (max-width: 575.98px) {
+            .experts-section {
+                padding: 50px 16px;
+            }
+            .expert-card {
+                flex: 0 0 100%;
+            }
+            .expert-img-wrap {
+                height: 320px;
+            }
+            .expert-modal-img {
+                height: 260px;
+            }
+        }
+
+        /* ===== Mountain Climbing FAQ Section ===== */
+        .mc-faq-section {
+            background-color: #f8fafc;
+            padding: 60px 20px;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            box-sizing: border-box;
+        }
+        .mc-faq-section *,
+        .mc-faq-section *::before,
+        .mc-faq-section *::after {
+            box-sizing: border-box;
+        }
+        .mc-faq-card {
+            max-width: 1180px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 65px 60px 75px;
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05);
+        }
+        .mc-faq-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 55px;
+        }
+        .mc-faq-subtitle {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #64748b;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .mc-faq-title {
+            font-size: 34px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 14px;
+            line-height: 1.25;
+        }
+        .mc-faq-desc {
+            font-size: 14.5px;
+            color: #64748b;
+            line-height: 1.65;
+            margin: 0;
+        }
+        .mc-faq-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.35fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .mc-faq-left-sub {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+        .mc-faq-left-title {
+            font-size: 25px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 14px;
+            line-height: 1.3;
+        }
+        .mc-faq-left-desc {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.65;
+            margin: 0 0 26px;
+        }
+        .mc-faq-btn {
+            display: inline-block;
+            background-color: #0284c7;
+            color: #ffffff !important;
+            text-decoration: none;
+            font-size: 14.5px;
+            font-weight: 500;
+            padding: 12px 26px;
+            border-radius: 7px;
+            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+        }
+        .mc-faq-btn:hover {
+            background-color: #0369a1;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
+        }
+        .mc-faq-accordion {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #f8fafc;
+        }
+        .mc-faq-item {
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .mc-faq-item:last-child {
+            border-bottom: none;
+        }
+        .mc-faq-question {
+            width: 100%;
+            background-color: #f8fafc;
+            border: none;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .mc-faq-q-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .mc-faq-q-icon {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border-radius: 50%;
+            background-color: #64748b;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .mc-faq-q-text {
+            font-size: 14.5px;
+            font-weight: 500;
+            color: #334155;
+            line-height: 1.4;
+            transition: color 0.25s ease;
+        }
+        .mc-faq-chevron {
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            color: #334155;
+            transition: transform 0.3s ease, color 0.25s ease;
+        }
+        .mc-faq-question:hover {
+            background-color: #0284c7;
+        }
+        .mc-faq-question:hover .mc-faq-q-text,
+        .mc-faq-question:hover .mc-faq-chevron {
+            color: #ffffff;
+        }
+        .mc-faq-question:hover .mc-faq-q-icon {
+            background-color: #ffffff;
+            color: #0284c7;
+        }
+        .mc-faq-item.active .mc-faq-chevron {
+            transform: rotate(180deg);
+        }
+        .mc-faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            background-color: #ffffff;
+            transition: max-height 0.35s ease;
+        }
+        .mc-faq-answer-inner {
+            padding: 16px 20px 18px 58px;
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.65;
+            border-top: 1px solid #f1f5f9;
+        }
+        @media (max-width: 900px) {
+            .mc-faq-card {
+                padding: 45px 30px;
+            }
+            .mc-faq-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+        }
+        @media (max-width: 480px) {
+            .mc-faq-section {
+                padding: 35px 14px;
+            }
+            .mc-faq-card {
+                padding: 35px 18px;
+                border-radius: 14px;
+            }
+            .mc-faq-title {
+                font-size: 26px;
+            }
+            .mc-faq-left-title {
+                font-size: 22px;
+            }
+            .mc-faq-question {
+                padding: 14px 14px;
+            }
+            .mc-faq-answer-inner {
+                padding: 14px 16px 16px 16px;
+            }
+        }
+
+        /* ===== Instagram Social Showcase Section ===== */
+        .instagram-section {
+            background-color: #ffffff;
+            border-top: 1px solid rgba(2, 132, 199, 0.18);
+            padding: 3.5rem 0;
+            margin-top: 2rem;
+        }
+        .insta-sidebar {
+            border-right: 1px solid rgba(2, 132, 199, 0.25);
+            padding-right: 1.5rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        @media (max-width: 991.98px) {
+            .insta-sidebar {
+                border-right: none;
+                border-bottom: 1px solid rgba(2, 132, 199, 0.25);
+                padding-right: 0;
+                padding-bottom: 1.25rem;
+                margin-bottom: 1.5rem;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+        .insta-icon {
+            font-size: 1.5rem;
+            color: #0284c7;
+            line-height: 1;
+        }
+        .insta-label {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #0c3559;
+            margin-top: 0.65rem;
+            margin-bottom: 0.2rem;
+        }
+        .insta-handle {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0284c7;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .insta-handle:hover {
+            color: #0369a1;
+            text-decoration: underline;
+        }
+        .gallery-wrapper {
+            position: relative;
+        }
+        .gallery-track {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        @media (max-width: 991.98px) {
+            .gallery-track {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 575.98px) {
+            .gallery-track {
+                grid-template-columns: 1fr;
+            }
+        }
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 4 / 4.3;
+            overflow: hidden;
+            border-radius: 4px;
+            border: 1px solid rgba(2, 132, 199, 0.25);
+            background-color: #e2e8f0;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.04);
+        }
+        .gallery-caption {
+            position: absolute;
+            inset: auto 0 0 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.8), transparent);
+            color: #ffffff;
+            padding: 1.5rem 0.85rem 0.65rem;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .gallery-item:hover .gallery-caption {
+            opacity: 1;
+        }
+        .carousel-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            width: 40px;
+            height: 40px;
+            border: 1px solid #0284c7;
+            border-radius: 4px;
+            background-color: #0284c7;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+        }
+        .carousel-nav-btn:hover {
+            background-color: #0369a1;
+            border-color: #0369a1;
+        }
+        .carousel-nav-btn:active {
+            transform: translateY(-50%) scale(0.96);
+        }
+        .carousel-nav-prev {
+            left: 12px;
+        }
+        .carousel-nav-next {
+            right: 12px;
+        }
+
+        /* ===== Responsive Footer Styling ===== */
+        .footer-sky-heading {
+            color: #0284c7 !important;
+            letter-spacing: 0.6px;
+        }
+        .social-icons-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .social-icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            text-decoration: none !important;
+            transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .icon-whatsapp { color: #25D366; }
+        .icon-facebook { color: #1877F2; }
+        .icon-instagram { color: #E4405F; }
+        .icon-twitter { color: #1DA1F2; }
+        .icon-youtube { color: #FF0000; }
+
+        .social-icon-btn:hover {
+            transform: translateY(-3px);
+            background-color: #0284c7;
+            border-color: #0284c7;
+            color: #ffffff !important;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+        }
+
+        footer a {
+            transition: color 0.2s ease;
+        }
+        footer a:hover {
+            color: #0284c7 !important;
+            text-decoration: underline !important;
+        }
+        @media (max-width: 767.98px) {
+            footer {
+                text-align: center;
+            }
+            .social-icons-row {
+                justify-content: center;
+            }
+            footer .ratio {
+                max-width: 420px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Responsive Navbar ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top my-3">
+        <div class="container custom-nav-container bg-dark rounded-pill px-4 py-2 shadow-lg align-items-center">
+            <a class="navbar-brand d-flex align-items-center text-decoration-none m-0" href="Home.html">
+                <img src="meinlogo1.jpeg" alt="Logo" width="30" height="30" class="me-2 object-fit-contain rounded-circle">
+                <span class="fw-bold fs-6 text-white">AscentPeak <span class="text-info">Adventures</span></span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="Home.html">Home</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="expeditions.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expeditions</a>
+                        <ul class="dropdown-menu bg-dark border-secondary">
+                            <li><a class="dropdown-item text-white" href="expeditions.html#overview">Mountaineering Overview</a></li>
+                            <li><a class="dropdown-item text-white" href="gear-techniques.html">Gear Techniques</a></li>
+                            <li><a class="dropdown-item text-white" href="BOOKTRIP.html">Book Trips</a></li>
+                            <li><a class="dropdown-item text-white" href="Blog.html">Blog</a></li>
+                            <li><a class="dropdown-item text-white" href="expeditions.html#types">Types &amp; Styles</a></li>
+                            <li><a class="dropdown-item text-white" href="mountain.diffulty.html">Mountain Difficulties</a></li>
+                            <li><a class="dropdown-item text-white" href="expeditions.html#sheltering">Sheltering</a></li>
+                            <li><a class="dropdown-item text-white" href="expeditions.html#hazards">Hazards</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="gallery.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Gallery</a>
+                        <ul class="dropdown-menu bg-dark border-secondary">
+                            <li><a class="dropdown-item text-white" href="k2.html">K2 Mountain</a></li>
+                            <li><a class="dropdown-item text-white" href="Kangchenjunga.html">Kangchenjunga Mountain</a></li>
+                            <li><a class="dropdown-item text-white" href="nangaparbhat.html">Nanga Parbat</a></li>
+                            <li><a class="dropdown-item text-white" href="everest.html">Mount Everest</a></li>
+                            <li><a class="dropdown-item text-white" href="latest developements.html">Latest Developments</a></li>
+                            <li><a class="dropdown-item text-white" href="news.html">Mountain News</a></li>
+                            <li><a class="dropdown-item text-white" href="technology.html">Equipment &amp; Technology</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="about-us.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">About Us</a>
+                        <ul class="dropdown-menu bg-dark border-secondary">
+                            <li><a class="dropdown-item text-white" href="GENERAL GUIDELINES.html">General Guidelines</a></li>
+                            <li><a class="dropdown-item text-white" href="sitemap.html">SiteMap</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="contact-us.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Contact Us</a>
+                        <ul class="dropdown-menu bg-dark border-secondary">
+                            <li><a class="dropdown-item text-white" href="Complain.html">Complain</a></li>
+                            <li><a class="dropdown-item text-white" href="#faq">FAQ</a></li>
+                            <li><a class="dropdown-item text-white" href="Complain.html?tab=feedback#feedbackSection" id="navFeedbackLink">FeedBack</a></li>
+                            <li><a class="dropdown-item text-white" href="Registration.html">Registration</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="d-lg-none text-secondary small mt-2 pt-2 border-top border-secondary">
+                    <span class="text-white me-1">Visitors:</span> <span class="fw-bold text-info">10,234</span>
+                </div>
+            </div>
+
+            <div class="d-none d-lg-flex align-items-center text-secondary small">
+                <span class="text-white me-1">Visitors:</span> <span class="fw-bold text-info">10,234</span>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ===== Hero Carousel Section ===== -->
+    <section class="p-0">
+        <div id="homePeakCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#homePeakCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#homePeakCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#homePeakCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#homePeakCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#homePeakCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="slide1.jpg" class="d-block w-100 object-fit-cover" style="height: 85vh;" alt="Slide 1">
+                    <div class="carousel-caption d-none d-md-block text-start">
+                        <h3 class="fw-bold">HIGH-ALTITUDE EXPEDITIONS</h3>
+                        <p class="text-justify">Structured high-altitude routes with trained mountain guides and clear acclimatization planning.</p>
+                        <a href="expeditions.html" class="btn btn-info fw-semibold rounded-pill px-4">Explore Expeditions</a>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="slide2.webp" class="d-block w-100 object-fit-cover" style="height: 85vh;" alt="Slide 2">
+                    <div class="carousel-caption d-none d-md-block text-start">
+                        <h3 class="fw-bold">ALPINE RIDGES &amp; GLACIERS</h3>
+                        <p class="text-justify">Prepare for steep snow slopes, crevasse safety, and demanding high-mountain terrain.</p>
+                        <a href="expeditions.html" class="btn btn-info fw-semibold rounded-pill px-4">View Routes</a>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="slide3.webp" class="d-block w-100 object-fit-cover" style="height: 85vh;" alt="Slide 3">
+                    <div class="carousel-caption d-none d-md-block text-start">
+                        <h3 class="fw-bold">BASECAMP &amp; SUMMIT JOURNEYS</h3>
+                        <p class="text-justify">Follow well-paced schedules designed for safety, stamina, and responsible mountaineering.</p>
+                        <a href="expeditions.html" class="btn btn-info fw-semibold rounded-pill px-4">Start Journey</a>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="slide4.webp" class="d-block w-100 object-fit-cover" style="height: 85vh;" alt="History 1">
+                    <div class="carousel-caption d-none d-md-block text-start">
+                        <h3 class="fw-bold">MOUNTAINEERING HERITAGE</h3>
+                        <p class="text-justify">Explore classic ascents, climbing milestones, and timeless alpine traditions across major ranges.</p>
+                        <a href="about-us.html" class="btn btn-info fw-semibold rounded-pill px-4">Our Story</a>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="slide5.webp" class="d-block w-100 object-fit-cover" style="height: 85vh;" alt="Tech 2">
+                    <div class="carousel-caption d-none d-md-block text-start">
+                        <h3 class="fw-bold">MODERN GEAR &amp; ALPINE TECH</h3>
+                        <p class="text-justify">Stay updated with lightweight equipment, weather tracking tools, and modern climbing innovations.</p>
+                        <a href="latest developements.html" class="btn btn-info fw-semibold rounded-pill px-4">Latest Developments</a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#homePeakCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#homePeakCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+
+    <!-- ===== Guided by Experts Slider (With Individual Modals) ===== -->
+    <section class="experts-section">
+        <div class="experts-container">
+            <div class="experts-header">
+                <div>
+                    <h2 class="experts-title">Guided by Experts</h2>
+                    <p class="text-muted small mb-0">Click on any mountaineering expert to read their expedition guidelines &amp; profile</p>
+                </div>
+
+                <div class="experts-arrows">
+                    <button type="button" class="expert-nav-btn" onclick="moveExpertSlide(-1)" aria-label="Previous">&#10094;</button>
+                    <button type="button" class="expert-nav-btn" onclick="moveExpertSlide(1)" aria-label="Next">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="experts-slider-window">
+                <div class="experts-slider-track" id="expertsTrack">
+                    <!-- Expert 1 -->
+                    <div class="expert-card expert-clickable" data-bs-toggle="modal" data-bs-target="#expertModal1">
+                        <div class="expert-img-wrap">
+                            <img src="expe1.jpg" alt="Kami Rita Sherpa">
+                            <span class="expert-overlay-badge"><i class="bi bi-info-circle me-1"></i>View Guidelines</span>
+                        </div>
+                        <p class="expert-caption">Kami Rita Sherpa</p>
+                    </div>
+
+                    <!-- Expert 2 -->
+                    <div class="expert-card expert-clickable" data-bs-toggle="modal" data-bs-target="#expertModal2">
+                        <div class="expert-img-wrap">
+                            <img src="expe2.jpg" alt="Nirmal Purja">
+                            <span class="expert-overlay-badge"><i class="bi bi-info-circle me-1"></i>View Guidelines</span>
+                        </div>
+                        <p class="expert-caption">Nirmal Purja</p>
+                    </div>
+
+                    <!-- Expert 3 -->
+                    <div class="expert-card expert-clickable" data-bs-toggle="modal" data-bs-target="#expertModal3">
+                        <div class="expert-img-wrap">
+                            <img src="expe3.jpg" alt="Junko Tabei">
+                            <span class="expert-overlay-badge"><i class="bi bi-info-circle me-1"></i>View Guidelines</span>
+                        </div>
+                        <p class="expert-caption">Junko Tabei</p>
+                    </div>
+
+                    <!-- Expert 4 -->
+                    <div class="expert-card expert-clickable" data-bs-toggle="modal" data-bs-target="#expertModal4">
+                        <div class="expert-img-wrap">
+                            <img src="expe4.jpg" alt="Reinhold Messner">
+                            <span class="expert-overlay-badge"><i class="bi bi-info-circle me-1"></i>View Guidelines</span>
+                        </div>
+                        <p class="expert-caption">Reinhold Messner</p>
+                    </div>
+
+                    <!-- Expert 5 -->
+                    <div class="expert-card expert-clickable" data-bs-toggle="modal" data-bs-target="#expertModal5">
+                        <div class="expert-img-wrap">
+                            <img src="expe5.jpg" alt="Sir Edmund Hillary">
+                            <span class="expert-overlay-badge"><i class="bi bi-info-circle me-1"></i>View Guidelines</span>
+                        </div>
+                        <p class="expert-caption">Sir Edmund Hillary</p>
+                    </div>
+
+                    <!-- Expert 6 -->
+                    <div class="expert-card expert-clickable" data-bs-toggle="modal" data-bs-target="#expertModal6">
+                        <div class="expert-img-wrap">
+                            <img src="expe6.jpg" alt="Alex Honnold">
+                            <span class="expert-overlay-badge"><i class="bi bi-info-circle me-1"></i>View Guidelines</span>
+                        </div>
+                        <p class="expert-caption">Alex Honnold</p>
+                    </div>
+
+                    <!-- Expert 7 -->
+                    <div class="expert-card expert-clickable" data-bs-toggle="modal" data-bs-target="#expertModal7">
+                        <div class="expert-img-wrap">
+                            <img src="expe7.jpg" alt="Muhammad Ali Sadpara">
+                            <span class="expert-overlay-badge"><i class="bi bi-info-circle me-1"></i>View Guidelines</span>
+                        </div>
+                        <p class="expert-caption">Muhammad Ali Sadpara</p>
+                    </div>
+
+                    <!-- Expert 8 -->
+                    <div class="expert-card expert-clickable" data-bs-toggle="modal" data-bs-target="#expertModal8">
+                        <div class="expert-img-wrap">
+                            <img src="expe8.jpg" alt="Samina Baig">
+                            <span class="expert-overlay-badge"><i class="bi bi-info-circle me-1"></i>View Guidelines</span>
+                        </div>
+                        <p class="expert-caption">Samina Baig</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== 8 Individual Modals for Guided by Experts ===== -->
+
+    <!-- Modal 1: Kami Rita Sherpa -->
+    <div class="modal fade" id="expertModal1" tabindex="-1" aria-labelledby="expertModalLabel1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-dark text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="expertModalLabel1"><i class="bi bi-award text-info me-2"></i>Guideline Expert: Kami Rita Sherpa</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-5">
+                            <img src="expe1.jpg" class="expert-modal-img shadow-sm" alt="Kami Rita Sherpa">
+                        </div>
+                        <div class="col-md-7">
+                            <span class="badge bg-info text-dark mb-2 px-3 py-2 rounded-pill">High-Altitude Route &amp; Rope Master</span>
+                            <h4 class="fw-bold text-dark mb-3">Kami Rita Sherpa</h4>
+                            <p class="expert-modal-text mb-0">
+                                Kami Rita Sherpa holds the world record for the highest number of Mount Everest summits, making him one of the most experienced high-altitude guides in modern mountaineering history. His core climbing guideline emphasizes patience, disciplined acclimatization, and respecting the mountain's shifting weather patterns rather than rushing for the summit. He advises every climber to master fixed-rope ascender techniques and crampon footwork on steep ice sections before entering the death zone above 8,000 meters. According to his expedition philosophy, proper hydration and steady pacing conserve vital oxygen and prevent acute mountain sickness during long summit pushes. He also highlights the importance of teamwork between climbers and local Sherpa crews to ensure safe route fixing through treacherous icefalls. By following structured rest days at base camp and checking harness carabiners before every pitch, climbers significantly reduce preventable alpine accidents.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-info fw-semibold rounded-pill px-4" data-bs-dismiss="modal">Close Guideline</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Nirmal Purja -->
+    <div class="modal fade" id="expertModal2" tabindex="-1" aria-labelledby="expertModalLabel2" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-dark text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="expertModalLabel2"><i class="bi bi-award text-info me-2"></i>Guideline Expert: Nirmal Purja</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-5">
+                            <img src="expe2.jpg" class="expert-modal-img shadow-sm" alt="Nirmal Purja">
+                        </div>
+                        <div class="col-md-7">
+                            <span class="badge bg-info text-dark mb-2 px-3 py-2 rounded-pill">Endurance &amp; Speed Mountaineering</span>
+                            <h4 class="fw-bold text-dark mb-3">Nirmal Purja</h4>
+                            <p class="expert-modal-text mb-0">
+                                Nirmal Purja gained global recognition by conquering all fourteen 8,000-meter peaks in record time, demonstrating extraordinary cardiovascular endurance and mental resilience. His primary guideline for aspiring mountaineers centers on rigorous physical conditioning months before arriving at base camp, combining weighted uphill treks with high-intensity stamina training. He stresses that mental clarity under extreme fatigue is just as critical as physical strength when navigating exposed ridges in sub-zero temperatures. Nirmal advises climbers to keep their backpack weight minimal while never compromising on essential emergency layers, thermal gloves, and reliable satellite communication gear. He encourages teams to monitor weather windows closely and execute rapid, well-coordinated summit bids to minimize exposure to sudden blizzards and avalanche zones. His approach teaches climbers that disciplined preparation, decisive leadership, and unwavering focus turn seemingly impossible alpine challenges into achievable goals.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-info fw-semibold rounded-pill px-4" data-bs-dismiss="modal">Close Guideline</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Junko Tabei -->
+    <div class="modal fade" id="expertModal3" tabindex="-1" aria-labelledby="expertModalLabel3" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-dark text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="expertModalLabel3"><i class="bi bi-award text-info me-2"></i>Guideline Expert: Junko Tabei</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-5">
+                            <img src="expe3.jpg" class="expert-modal-img shadow-sm" alt="Junko Tabei">
+                        </div>
+                        <div class="col-md-7">
+                            <span class="badge bg-info text-dark mb-2 px-3 py-2 rounded-pill">Eco-Conscious &amp; Seven Summits Pioneer</span>
+                            <h4 class="fw-bold text-dark mb-3">Junko Tabei</h4>
+                            <p class="expert-modal-text mb-0">
+                                Junko Tabei made history as the first woman to summit Mount Everest and complete the Seven Summits across every continent, inspiring generations of alpine explorers. Her mountaineering guidelines focus on steady, rhythmic movement, self-reliance, and deep environmental stewardship on fragile mountain ecosystems. She always advised climbers to adopt a consistent, energy-saving step pattern rather than burning out early on steep inclines. Junko strongly advocated for leave-no-trace climbing ethics, urging every expedition team to pack out all waste, empty oxygen canisters, and camp debris from high altitudes. Even after surviving a major avalanche during her Everest ascent, she emphasized calm crisis management and mutual support among climbing partners. Her legacy reminds modern adventurers that true success in the mountains is measured by safe returns, respect for nature, and perseverance over obstacles.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-info fw-semibold rounded-pill px-4" data-bs-dismiss="modal">Close Guideline</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Reinhold Messner -->
+    <div class="modal fade" id="expertModal4" tabindex="-1" aria-labelledby="expertModalLabel4" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-dark text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="expertModalLabel4"><i class="bi bi-award text-info me-2"></i>Guideline Expert: Reinhold Messner</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-5">
+                            <img src="expe4.jpg" class="expert-modal-img shadow-sm" alt="Reinhold Messner">
+                        </div>
+                        <div class="col-md-7">
+                            <span class="badge bg-info text-dark mb-2 px-3 py-2 rounded-pill">Alpine Style &amp; Pure Mountaineering</span>
+                            <h4 class="fw-bold text-dark mb-3">Reinhold Messner</h4>
+                            <p class="expert-modal-text mb-0">
+                                Reinhold Messner revolutionized high-altitude mountaineering by becoming the first person to climb all fourteen 8,000-meter peaks without supplemental oxygen and pioneering lightweight alpine style. His core guideline encourages climbers to rely on technical skill, self-awareness, and natural acclimatization rather than heavy siege-style logistics. Messner teaches that reading snow stability, wind direction, and cloud formations is vital for avoiding hidden crevasses and sudden storms. He advises climbers to know their personal physiological limits and never hesitate to turn back when conditions deteriorate near a summit ridge. According to his philosophy, lightweight gear allows faster movement across objective hazard zones such as serac walls and rockfall gullies. By cultivating deep focus and humility in the face of towering peaks, climbers experience the purest and safest form of alpine exploration.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-info fw-semibold rounded-pill px-4" data-bs-dismiss="modal">Close Guideline</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Sir Edmund Hillary -->
+    <div class="modal fade" id="expertModal5" tabindex="-1" aria-labelledby="expertModalLabel5" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-dark text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="expertModalLabel5"><i class="bi bi-award text-info me-2"></i>Guideline Expert: Sir Edmund Hillary</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-5">
+                            <img src="expe5.jpg" class="expert-modal-img shadow-sm" alt="Sir Edmund Hillary">
+                        </div>
+                        <div class="col-md-7">
+                            <span class="badge bg-info text-dark mb-2 px-3 py-2 rounded-pill">Classic Expedition &amp; Glacier Safety</span>
+                            <h4 class="fw-bold text-dark mb-3">Sir Edmund Hillary</h4>
+                            <p class="expert-modal-text mb-0">
+                                Sir Edmund Hillary, alongside Tenzing Norgay, achieved the historic first confirmed ascent of Mount Everest in 1953, setting timeless standards for expedition planning and glacier travel. His fundamental guideline stresses meticulous route reconnaissance, solid ice-axe self-arrest skills, and unwavering trust between rope partners. Hillary believed that systematic camp establishment and gradual altitude gain allow the human body to adapt safely to thin air. He always reminded climbers that reaching the summit is only halfway through the journey, as most accidents occur during fatigued descents. Beyond technical snowcraft, Hillary championed cultural respect and long-term support for mountain communities in the Himalayas. Following his classic principles of disciplined rope management, proper cold-weather layering, and humble determination ensures a strong foundation for every mountaineer.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-info fw-semibold rounded-pill px-4" data-bs-dismiss="modal">Close Guideline</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: Alex Honnold -->
+    <div class="modal fade" id="expertModal6" tabindex="-1" aria-labelledby="expertModalLabel6" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-dark text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="expertModalLabel6"><i class="bi bi-award text-info me-2"></i>Guideline Expert: Alex Honnold</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-5">
+                            <img src="expe6.jpg" class="expert-modal-img shadow-sm" alt="Alex Honnold">
+                        </div>
+                        <div class="col-md-7">
+                            <span class="badge bg-info text-dark mb-2 px-3 py-2 rounded-pill">Technical Rockcraft &amp; Precision</span>
+                            <h4 class="fw-bold text-dark mb-3">Alex Honnold</h4>
+                            <p class="expert-modal-text mb-0">
+                                Alex Honnold is world-renowned for his mastery of big-wall rock climbing and technical alpine traverses, exemplified by his historic ascent of El Capitan. His primary guideline for rock and mixed mountain terrain is methodical preparation, route memorization, and emotional composure under exposure. Honnold emphasizes practicing footwork precision, weight distribution, and anchor inspections repeatedly until every movement becomes second nature. He advises climbers to break complex, intimidating rock faces into small, manageable sequences rather than feeling overwhelmed by height. Before attempting technical granite ridges or alpine walls, he recommends thorough gear checks, backup belay systems, and clear communication signals with partners. His disciplined mindset proves that eliminating guesswork through careful rehearsal and calm breathing leads to confident, controlled execution on vertical terrain.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-info fw-semibold rounded-pill px-4" data-bs-dismiss="modal">Close Guideline</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 7: Muhammad Ali Sadpara -->
+    <div class="modal fade" id="expertModal7" tabindex="-1" aria-labelledby="expertModalLabel7" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-dark text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="expertModalLabel7"><i class="bi bi-award text-info me-2"></i>Guideline Expert: Muhammad Ali Sadpara</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-5">
+                            <img src="expe7.jpg" class="expert-modal-img shadow-sm" alt="Muhammad Ali Sadpara">
+                        </div>
+                        <div class="col-md-7">
+                            <span class="badge bg-info text-dark mb-2 px-3 py-2 rounded-pill">Karakoram &amp; Winter Ascent Legend</span>
+                            <h4 class="fw-bold text-dark mb-3">Muhammad Ali Sadpara</h4>
+                            <p class="expert-modal-text mb-0">
+                                Muhammad Ali Sadpara was Pakistan's legendary high-altitude mountaineer, celebrated for achieving the historic first winter ascent of Nanga Parbat and summiting eight of the world's fourteen 8,000-meter peaks. His guiding principles highlight unmatched resilience in extreme Karakoram conditions, deep knowledge of glacier terrain, and selfless loyalty to expedition teammates. Sadpara advised climbers visiting Pakistan's rugged peaks like K2 and Broad Peak to respect severe wind chill and protect extremities against frostbite with proper down suits and double boots. He emphasized maintaining high morale and steady nutrition at high camps even when appetite drops due to extreme altitude. His experience on steep icy bottlenecks taught climbers the value of secure ice-screw anchors and cautious movement during night summit pushes. Sadpara's enduring legacy inspires climbers worldwide to approach the Karakoram with courage, humility, and brotherhood.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-info fw-semibold rounded-pill px-4" data-bs-dismiss="modal">Close Guideline</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 8: Samina Baig -->
+    <div class="modal fade" id="expertModal8" tabindex="-1" aria-labelledby="expertModalLabel8" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-dark text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="expertModalLabel8"><i class="bi bi-award text-info me-2"></i>Guideline Expert: Samina Baig</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-5">
+                            <img src="expe8.jpg" class="expert-modal-img shadow-sm" alt="Samina Baig">
+                        </div>
+                        <div class="col-md-7">
+                            <span class="badge bg-info text-dark mb-2 px-3 py-2 rounded-pill">Karakoram &amp; Seven Summits Trailblazer</span>
+                            <h4 class="fw-bold text-dark mb-3">Samina Baig</h4>
+                            <p class="expert-modal-text mb-0">
+                                Samina Baig made history as the first Pakistani woman to summit Mount Everest, K2, and all Seven Summits, becoming a beacon of inspiration for youth and women in adventure sports. Hailing from Shimshal Valley in Gilgit-Baltistan, her mountaineering guidelines emphasize early foundational training on local glaciers, strong mental determination, and comprehensive safety awareness. She advises beginner trekkers and climbers to build progressive experience on 4,000- and 6,000-meter peaks before attempting technical 8,000-meter giants. Samina highlights the importance of proper layering systems, UV eye protection against snow blindness, and regular health monitoring throughout multi-week expeditions. She also promotes sustainable mountain tourism and climate awareness to protect rapidly melting Himalayan and Karakoram glaciers. Through her guidance, aspiring climbers learn that disciplined preparation and self-belief can carry them to the highest peaks on Earth.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-info fw-semibold rounded-pill px-4" data-bs-dismiss="modal">Close Guideline</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ===== Welcome Cards Section ===== -->
+    <section class="position-relative mt-5 py-5 overflow-hidden">
+        <img src="background.png" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover opacity-50" alt="Panoramic Mountain Range">
+
+        <div class="container position-relative">
+            <div class="text-center mx-auto mb-5 bg-white bg-opacity-75 rounded-4 p-4" style="max-width: 720px;">
+                <h2 class="fw-bold display-6 mb-3">Welcome to AscentPeak</h2>
+                <p class="text-dark text-justify mb-0">
+                    The AscentPeak program is built for practical high-altitude mountaineering techniques, structured expeditions, and clear safety guidelines for climbers worldwide.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="fw-bold mb-3">HISTORY</h4>
+                            <ul class="mb-4">
+                                <li>First Ascent Milestones</li>
+                                <li>1926–1973 Era</li>
+                                <li>Classic Karakoram Routes</li>
+                                <li>Modern Summit Records</li>
+                            </ul>
+                        </div>
+                        <a href="timeline-details.html" class="btn btn-info fw-semibold rounded-pill w-100 py-2">Expeditions History</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="fw-bold mb-3">Types/Styles</h4>
+                            <ul class="mb-4">
+                                <li>Alpine Style Climbing</li>
+                                <li>Expedition Style Ascents</li>
+                                <li>Technical Ice &amp; Mixed</li>
+                                <li>High-Altitude Trekking</li>
+                            </ul>
+                        </div>
+                        <a href="expeditions.html#types" class="btn btn-info fw-semibold rounded-pill w-100 py-2">Explore Types</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="fw-bold mb-3">Techniques</h4>
+                            <ul class="mb-4">
+                                <li>Rope &amp; Anchor Discipline</li>
+                                <li>Crampon &amp; Ice Axe Control</li>
+                                <li>Acclimatization Schedules</li>
+                                <li>Altitude Safety Protocols</li>
+                            </ul>
+                        </div>
+                        <a href="gear-techniques.html" class="btn btn-info fw-semibold rounded-pill w-100 py-2">View Techniques</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== Mountains Slider Section ===== -->
+    <section class="experts-section" style="background-color: #ffffff;">
+        <div class="experts-container">
+            <div class="experts-header">
+                <div>
+                    <h2 class="experts-title">Mountains Name</h2>
+                </div>
+
+                <div class="experts-arrows">
+                    <button type="button" class="expert-nav-btn" onclick="moveMountainSlide(-1)" aria-label="Previous">&#10094;</button>
+                    <button type="button" class="expert-nav-btn" onclick="moveMountainSlide(1)" aria-label="Next">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="experts-slider-window">
+                <div class="experts-slider-track" id="mountainsTrack">
+                    <div class="expert-card">
+                        <div class="expert-img-wrap">
+                            <a href="Annapurna.html"><img src="slimoun1.jpg" alt="Annapurna"></a>
+                        </div>
+                        <p class="expert-caption">Annapurna <br>(Nepal)</p>
+                    </div>
+
+                    <div class="expert-card">
+                        <div class="expert-img-wrap">
+                            <a href="k2.html"><img src="slimoun2.jpg" alt="K2"></a>
+                        </div>
+                        <p class="expert-caption">K2 <br> (Pakistan / China)</p>
+                    </div>
+
+                    <div class="expert-card">
+                        <div class="expert-img-wrap">
+                            <a href="nangaparbhat.html"><img src="slidmoun3.jpg" alt="Nanga Parbat"></a>
+                        </div>
+                        <p class="expert-caption">Nanga Parbat<br> (Pakistan)</p>
+                    </div>
+
+                    <div class="expert-card">
+                        <div class="expert-img-wrap">
+                            <a href="Kangchenjunga.html"><img src="slimoun4.jpg" alt="Kangchenjunga"></a>
+                        </div>
+                        <p class="expert-caption">Kangchenjunga<br> (Nepal / India)</p>
+                    </div>
+
+                    <div class="expert-card">
+                        <div class="expert-img-wrap">
+                            <a href="eighternorthface.html"><img src="slimoun.5jpg.jpg" alt="Eiger North Face"></a>
+                        </div>
+                        <p class="expert-caption">Eiger North Face<br> (Switzerland)</p>
+                    </div>
+
+                    <div class="expert-card">
+                        <div class="expert-img-wrap">
+                            <img src="slimoun5.jpg" alt="Matterhorn">
+                        </div>
+                        <p class="expert-caption">Matterhorn<br> (Switzerland / Italy)</p>
+                    </div>
+
+                    <div class="expert-card">
+                        <div class="expert-img-wrap">
+                            <a href="Gasherbrum.html"><img src="slimoun6.jpg" alt="Gasherbrum I"></a>
+                        </div>
+                        <p class="expert-caption">Gasherbrum I <br>(Pakistan / China)</p>
+                    </div>
+
+                    <div class="expert-card">
+                        <div class="expert-img-wrap">
+                            <a href="everest.html"><img src="slimoun7.jpg" alt="Mount Everest"></a>
+                        </div>
+                        <p class="expert-caption">Mount Everest<br> (Nepal / China)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== Latest Developments Section ===== -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center g-4 bg-white p-4 p-md-5 rounded-4 shadow-sm">
+                <div class="col-lg-6">
+                    <span class="badge bg-info text-dark rounded-pill px-3 py-2 mb-2">LATEST DEVELOPMENTS</span>
+                    <h2 class="fw-bold mb-3">Modern Alpine Tech &amp; Expedition News</h2>
+                    <p class="text-muted text-justify mb-4">
+                        Explore the latest updates in high-altitude mountaineering, including ultra-light composite gear, satellite GPS navigation, real-time weather forecasting, and recent route breakthroughs across major mountain ranges.
+                    </p>
+                    <a href="latest developements.html" class="btn btn-info fw-semibold rounded-pill px-4 py-2">Latest Developments</a>
+                </div>
+                <div class="col-lg-6">
+                    <img src="development.jfif" class="img-fluid rounded-4 shadow-sm w-100" alt="Latest Mountaineering Developments">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== Mountain Climbing FAQ Section ===== -->
+    <section id="faq" class="mc-faq-section">
+        <div class="mc-faq-card">
+            <div class="mc-faq-header">
+                <span class="mc-faq-subtitle">F.A.Q</span>
+                <h2 class="mc-faq-title">AscentPeak Adventures</h2>
+                <p class="mc-faq-desc">
+                    Everything you need to know about preparing for high-altitude treks, essential climbing gear, safety protocols, and guided mountain expeditions.
+                </p>
+            </div>
+
+            <div class="mc-faq-grid">
+                <div class="mc-faq-left">
+                    <span class="mc-faq-left-sub">Need More Details?</span>
+                    <h3 class="mc-faq-left-title">Have Any Questions?</h3>
+                    <p class="mc-faq-left-desc">
+                        Planning your first summit or a custom group expedition? Reach out to our experienced mountain guides for personalized advice and itinerary planning.
+                    </p>
+                    <a href="contact-us.html" class="mc-faq-btn">Contact us</a>
+                </div>
+
+                <div class="mc-faq-accordion">
+                    <div class="mc-faq-item">
+                        <button class="mc-faq-question" type="button" aria-expanded="false">
+                            <span class="mc-faq-q-left">
+                                <span class="mc-faq-q-icon">?</span>
+                                <span class="mc-faq-q-text">What fitness level is required for high-altitude climbing?</span>
+                            </span>
+                            <svg class="mc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="mc-faq-answer">
+                            <div class="mc-faq-answer-inner">
+                                For beginner treks up to 4,000 meters, good cardiovascular stamina and regular hiking practice are sufficient. For technical peaks above 5,000 meters, we recommend 8–12 weeks of endurance, leg strength, and weighted pack training prior to your expedition.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mc-faq-item">
+                        <button class="mc-faq-question" type="button" aria-expanded="false">
+                            <span class="mc-faq-q-left">
+                                <span class="mc-faq-q-icon">?</span>
+                                <span class="mc-faq-q-text">Is technical mountaineering gear provided or rented?</span>
+                            </span>
+                            <svg class="mc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="mc-faq-answer">
+                            <div class="mc-faq-answer-inner">
+                                All group safety equipment—including ropes, carabiners, ice screws, and expedition tents—is provided. Personal technical gear such as crampons, ice axes, harnesses, and mountaineering boots can be rented directly at our base camp outfitter.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mc-faq-item">
+                        <button class="mc-faq-question" type="button" aria-expanded="false">
+                            <span class="mc-faq-q-left">
+                                <span class="mc-faq-q-icon">?</span>
+                                <span class="mc-faq-q-text">How do you manage altitude sickness during expeditions?</span>
+                            </span>
+                            <svg class="mc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="mc-faq-answer">
+                            <div class="mc-faq-answer-inner">
+                                Every itinerary includes built-in acclimatization days following the "climb high, sleep low" principle. Our certified guides monitor blood oxygen saturation daily and carry supplemental oxygen and comprehensive medical kits on every ascent.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mc-faq-item">
+                        <button class="mc-faq-question" type="button" aria-expanded="false">
+                            <span class="mc-faq-q-left">
+                                <span class="mc-faq-q-icon">?</span>
+                                <span class="mc-faq-q-text">What is the best season to book a mountain expedition?</span>
+                            </span>
+                            <svg class="mc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="mc-faq-answer">
+                            <div class="mc-faq-answer-inner">
+                                Spring (April to June) and Autumn (September to November) offer the clearest skies, stable wind windows, and optimal snow conditions for high-altitude summits. Summer expeditions are also available for northern Karakoram and Alpine peaks.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== Instagram Social Showcase Section ===== -->
+    <section class="instagram-section" aria-label="Instagram Gallery">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-12 col-lg-2">
+                    <div class="insta-sidebar">
+                        <div>
+                            <i class="bi bi-instagram insta-icon" aria-hidden="true"></i>
+                            <div class="insta-label">FOLLOW US ON<br class="d-none d-lg-inline"> INSTAGRAM</div>
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="insta-handle">@AscentPeak Adventures</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-10">
+                    <div class="gallery-wrapper">
+                        <button type="button" class="carousel-nav-btn carousel-nav-prev" id="galleryPrevBtn" aria-label="Previous photos">
+                            <i class="bi bi-chevron-left fs-5"></i>
+                        </button>
+
+                        <div class="gallery-track" id="galleryTrack"></div>
+
+                        <button type="button" class="carousel-nav-btn carousel-nav-next" id="galleryNextBtn" aria-label="Next photos">
+                            <i class="bi bi-chevron-right fs-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== Responsive Footer ===== -->
+    <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-12 col-md-4">
+                    <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Our Journey</h5>
+                    <p class="small text-white mb-4">
+                        AscentPeak Adventures began with a passion to conquer the highest peaks and share professional mountaineering knowledge worldwide. We connect climbers with safe trails, expert training, and real-time tracking solutions.
+                    </p>
+
+                    <div class="footer-follow-box">
+                        <h6 class="text-uppercase fw-bold mb-3 footer-sky-heading">Follow This Accounts</h6>
+                        <div class="social-icons-row">
+                            <a href="https://wa.me/923272511789" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-whatsapp" aria-label="WhatsApp" title="WhatsApp">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </a>
+                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-facebook" aria-label="Facebook" title="Facebook">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-instagram" aria-label="Instagram" title="Instagram">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-twitter" aria-label="Twitter" title="Twitter">
+                                <i class="fa-brands fa-twitter"></i>
+                            </a>
+                            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-youtube" aria-label="YouTube" title="YouTube">
+                                <i class="fa-brands fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Quick Links</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><a href="Home.html" class="text-decoration-none text-white">Home</a></li>
+                        <li class="mb-2"><a href="expeditions.html" class="text-decoration-none text-white">Expeditions</a></li>
+                        <li class="mb-2"><a href="gallery.html" class="text-decoration-none text-white">Gallery</a></li>
+                        <li class="mb-2"><a href="about-us.html" class="text-decoration-none text-white">About Us</a></li>
+                        <li class="mb-2"><a href="contact-us.html" class="text-decoration-none text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Contact Us &amp; Location</h5>
+                    <p class="small text-white mb-1"><strong>Phone:</strong> <a href="https://wa.me/923272511789" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-white">+92 3272511789</a></p>
+                    <p class="small text-white mb-1"><strong>Email:</strong> <a href="mailto:ascentpeakadventure123@gmail.com" class="text-decoration-none text-white">ascentpeakadventure123@gmail.com</a></p>
+                    <p class="small text-white mb-2"><strong>Location:</strong> Aptech Scheme 33, Karachi</p>
+                    <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm mt-2">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.664448557545!2d67.1325!3d24.9121!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDU0JzQzLjYiTiA2N8KwMDcnNTcuMCJF!5e0!3m2!1sen!2spk!4v1620000000000!5m2!1sen!2spk" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-12">
+                    <hr class="border-secondary my-3">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                        <h6 class="text-info fw-bold text-uppercase mb-0">Sub Pages:</h6>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="sitemap.html" class="text-decoration-none text-light small">Sitemap</a>
+                            <a href="timeline-details.html" class="text-decoration-none text-light small">Timeline Details</a>
+                            <a href="gear-techniques.html" class="text-decoration-none text-light small">Gear &amp; Techniques</a>
+                            <a href="latest developements.html" class="text-decoration-none text-light small">Latest Developments</a>
+                            <a href="GENERAL GUIDELINES.html" class="text-decoration-none text-light small">General Guidelines</a>
+                            <a href="Blog.html" class="text-decoration-none text-light small">Blog</a>
+                            <a href="mountain.diffulty.html" class="text-decoration-none text-light small">Mountain Difficulties</a>
+                            <a href="BOOKTRIP.html" class="text-decoration-none text-light small">Book a Trip</a>
+                            <a href="Registration.html" class="text-decoration-none text-light small">Registration</a>
+                            <a href="Complain.html?tab=feedback#feedbackSection" class="text-decoration-none text-light small">Feedback</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-secondary my-4">
+
+            <div class="row align-items-center">
+                <div class="col-12 col-md-6 text-center text-md-start small text-white mb-2 mb-md-0">
+                    <span id="live-ticker">Loading Live Time...</span>
+                </div>
+                <div class="col-12 col-md-6 text-center text-md-end small text-info">
+                    Branch: <span class="fw-bold text-white">Scheme 33 Campus</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script>
+        // Navbar Desktop Parent Link Navigation
+        document.querySelectorAll('.navbar .nav-link.dropdown-toggle').forEach(function(link) {
+            link.addEventListener('click', function() {
+                if (window.innerWidth >= 992) {
+                    const targetUrl = this.getAttribute('href');
+                    if (targetUrl && targetUrl !== '#') {
+                        window.location.href = targetUrl;
+                    }
+                }
+            });
+        });
+
+        // Save feedback intent in sessionStorage so Complain.html opens Feedback section reliably
+        const navFeedbackLink = document.getElementById('navFeedbackLink');
+        if (navFeedbackLink) {
+            navFeedbackLink.addEventListener('click', function() {
+                sessionStorage.setItem('openFeedbackSection', 'true');
+            });
+        }
+
+        // Live Date & Time Ticker (Pakistan Standard Time)
+        function updateLiveTicker() {
+            const now = new Date();
+            const options = {
+                timeZone: 'Asia/Karachi',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            };
+            const pakistanDateTime = now.toLocaleString('en-US', options);
+            const tickerElement = document.getElementById('live-ticker');
+            if (tickerElement) {
+                tickerElement.innerText = `CURRENT DATE & TIME: ${pakistanDateTime} | Pakistan Standard Time`;
+            }
+        }
+        updateLiveTicker();
+        setInterval(updateLiveTicker, 1000);
+
+        // Experts & Mountains Carousels
+        let currentExpertIndex = 0;
+        let currentMountainIndex = 0;
+
+        function getCardsPerView() {
+            if (window.innerWidth < 576) return 1;
+            if (window.innerWidth < 992) return 2;
+            return 4;
+        }
+
+        function updateTrackPosition(trackId, currentIndex) {
+            const track = document.getElementById(trackId);
+            if (!track) return;
+            const cards = track.querySelectorAll('.expert-card');
+            if (!cards.length) return;
+            const gap = 20;
+            const stepWidth = cards[0].offsetWidth + gap;
+            track.style.transform = `translateX(-${currentIndex * stepWidth}px)`;
+        }
+
+        function moveExpertSlide(direction) {
+            const track = document.getElementById('expertsTrack');
+            const totalCards = track.querySelectorAll('.expert-card').length;
+            const visibleCards = getCardsPerView();
+            const maxIndex = Math.max(0, totalCards - visibleCards);
+
+            currentExpertIndex += direction;
+            if (currentExpertIndex < 0) currentExpertIndex = maxIndex;
+            if (currentExpertIndex > maxIndex) currentExpertIndex = 0;
+
+            updateTrackPosition('expertsTrack', currentExpertIndex);
+        }
+
+        function moveMountainSlide(direction) {
+            const track = document.getElementById('mountainsTrack');
+            const totalCards = track.querySelectorAll('.expert-card').length;
+            const visibleCards = getCardsPerView();
+            const maxIndex = Math.max(0, totalCards - visibleCards);
+
+            currentMountainIndex += direction;
+            if (currentMountainIndex < 0) currentMountainIndex = maxIndex;
+            if (currentMountainIndex > maxIndex) currentMountainIndex = 0;
+
+            updateTrackPosition('mountainsTrack', currentMountainIndex);
+        }
+
+        window.addEventListener('resize', () => {
+            currentExpertIndex = 0;
+            currentMountainIndex = 0;
+            updateTrackPosition('expertsTrack', 0);
+            updateTrackPosition('mountainsTrack', 0);
+        });
+
+        // FAQ Accordion Logic
+        document.addEventListener("DOMContentLoaded", function () {
+            const faqItems = document.querySelectorAll(".mc-faq-item");
+
+            faqItems.forEach((item) => {
+                const questionBtn = item.querySelector(".mc-faq-question");
+                const answerBox = item.querySelector(".mc-faq-answer");
+
+                questionBtn.addEventListener("click", () => {
+                    const isOpen = item.classList.contains("active");
+
+                    faqItems.forEach((otherItem) => {
+                        otherItem.classList.remove("active");
+                        otherItem.querySelector(".mc-faq-question").setAttribute("aria-expanded", "false");
+                        otherItem.querySelector(".mc-faq-answer").style.maxHeight = null;
+                    });
+
+                    if (!isOpen) {
+                        item.classList.add("active");
+                        questionBtn.setAttribute("aria-expanded", "true");
+                        answerBox.style.maxHeight = answerBox.scrollHeight + "px";
+                    }
+                });
+            });
+        });
+
+        // Instagram Showcase Gallery
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryPhotos = [
+                {
+                    url: 'https://images.pexels.com/photos/869258/pexels-photo-869258.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    caption: 'Climbers ascending a steep snow and ice ridge'
+                },
+                {
+                    url: 'https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    caption: 'Jagged snow-covered ice mountain peaks at sunrise'
+                },
+                {
+                    url: 'https://images.pexels.com/photos/2398220/pexels-photo-2398220.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    caption: 'High-altitude base camp pitched on deep snow'
+                },
+                {
+                    url: 'https://images.pexels.com/photos/2437299/pexels-photo-2437299.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    caption: 'Mountaineer pushing toward the frozen summit'
+                },
+                {
+                    url: 'https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    caption: 'Glacier ice walls and winter alpine terrain'
+                },
+                {
+                    url: 'https://images.pexels.com/photos/1687845/pexels-photo-1687845.jpeg?auto=compress&cs=tinysrgb&w=800',
+                    caption: 'Night expedition camp under snowy peaks'
+                }
+            ];
+
+            let currentGalleryIndex = 0;
+            const galleryTrack = document.getElementById('galleryTrack');
+            const prevBtn = document.getElementById('galleryPrevBtn');
+            const nextBtn = document.getElementById('galleryNextBtn');
+
+            if (!galleryTrack || !prevBtn || !nextBtn) return;
+
+            function getVisibleCount() {
+                if (window.innerWidth < 576) return 1;
+                if (window.innerWidth < 992) return 2;
+                return 4;
+            }
+
+            function renderGallery() {
+                const visibleCount = getVisibleCount();
+                galleryTrack.innerHTML = '';
+
+                for (let i = 0; i < visibleCount; i++) {
+                    const photoIndex = (currentGalleryIndex + i) % galleryPhotos.length;
+                    const photo = galleryPhotos[photoIndex];
+
+                    const item = document.createElement('div');
+                    item.className = 'gallery-item';
+                    item.innerHTML = `
+                        <img src="${photo.url}" alt="${photo.caption}" loading="lazy"
+                             onerror="this.src='https://placehold.co/600x650/0284c7/ffffff?text=Alpine+Ascents'">
+                        <div class="gallery-caption">${photo.caption}</div>
+                    `;
+                    galleryTrack.appendChild(item);
+                }
+            }
+
+            prevBtn.addEventListener('click', () => {
+                currentGalleryIndex = (currentGalleryIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+                renderGallery();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                currentGalleryIndex = (currentGalleryIndex + 1) % galleryPhotos.length;
+                renderGallery();
+            });
+
+            window.addEventListener('resize', renderGallery);
+            renderGallery();
+        });
+    </script>
+
+</body>
+</html>

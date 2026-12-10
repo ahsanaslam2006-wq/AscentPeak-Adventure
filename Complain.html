@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d7e6f3">
+  <meta name="description" content="Get in touch with AscentPeak Adventures to report an issue or share your feedback.">
+  <title>Complain &amp; Feedback | AscentPeak Adventures</title>
+  <link rel="shortcut icon" href="logo1.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    :root {
+      --sky: #d7e6f3ce;
+      --blue: #0284c7;
+      --ink: #122b3b;
+      --muted: #647887;
+      --line: #e5edf2;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-padding-top: 110px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: #f8fbfd;
+      font-family: "DM Sans", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* ===== Home.html Responsive Navbar Styling ===== */
+    .custom-nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .navbar-nav .nav-link {
+      transition: all 0.3s ease-in-out;
+      padding-left: 15px !important;
+      padding-right: 15px !important;
+      color: #fff !important;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #0dcaf0 !important;
+    }
+    .dropdown-menu {
+      background-color: #212529 !important;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .dropdown-item {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .dropdown-item:hover {
+      background-color: #0dcaf0 !important;
+      color: #000 !important;
+    }
+
+    @media (max-width: 991.98px) {
+      .custom-nav-container {
+        width: 94% !important;
+        border-radius: 16px !important;
+        padding: 10px 18px !important;
+      }
+      .navbar-collapse {
+        margin-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        padding-top: 10px;
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+      .navbar-nav .dropdown-menu {
+        border: none;
+        padding-left: 15px;
+        background-color: rgba(255, 255, 255, 0.04) !important;
+        border-radius: 8px;
+        margin-bottom: 6px;
+      }
+    }
+    @media (min-width: 992px) {
+      .navbar .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0;
+      }
+    }
+    @media (max-width: 420px) {
+      .navbar-brand span {
+        font-size: 0.92rem !important;
+      }
+      .navbar-brand img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    /* ===== Hero & Page Headings ===== */
+    h1, h2, h3 { font-family: "Manrope", sans-serif; }
+
+    .btn-summit {
+      padding: 11px 20px;
+      color: #fff;
+      background: var(--blue);
+      border: 1px solid var(--blue);
+      border-radius: 9px;
+      font-weight: 700;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .btn-summit:hover, .btn-summit:focus {
+      color: #fff;
+      background: #036b9f;
+      border-color: #036b9f;
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 180px 0 90px;
+      background:
+        linear-gradient(90deg, rgba(12, 39, 55, 0.82) 0%, rgba(18, 43, 59, 0.62) 60%, rgba(12, 39, 55, 0.45) 100%),
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbgIrLnYBeKuwDlM5kHVLuvYiyOoVkVGX1lVitDJXbQb4RHHilBQjkpbo&s=10") center 48% / cover;
+      color: #fff;
+    }
+    .hero::after {
+      position: absolute;
+      right: -80px;
+      bottom: -240px;
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(255,255,255,.03), 0 0 0 110px rgba(255,255,255,.02);
+      content: "";
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #7dd3fc;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    .contact-section .eyebrow {
+      color: #0876a9;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; background: #38bdf8; border-radius: 50%; }
+    .contact-section .eyebrow-dot { background: var(--blue); }
+    .hero h1 {
+      max-width: 720px;
+      margin: 15px 0 14px;
+      color: #fff;
+      font-size: clamp(2.5rem, 5vw, 4.25rem);
+      font-weight: 800;
+      letter-spacing: -3px;
+      line-height: 1.08;
+    }
+    .hero h1 span { color: #38bdf8; }
+    .hero-copy { max-width: 560px; color: #e2eef6; font-size: 1.07rem; line-height: 1.8; }
+    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 28px; color: #f0f9ff; font-size: .9rem; font-weight: 600; }
+    .note-icon { display: grid; width: 35px; height: 35px; place-items: center; color: #fff; background: rgba(2, 132, 199, 0.85); border-radius: 50%; }
+
+    /* ===== Contact & Forms Section ===== */
+    .contact-section { padding: 74px 0 86px; }
+    .section-heading { margin-bottom: 10px; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -1px; }
+    .section-subtitle { color: var(--muted); line-height: 1.7; }
+    .contact-card, .form-card {
+      padding: 27px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: 0 8px 28px rgba(25,65,88,.045);
+    }
+    .contact-card { height: 100%; transition: transform .2s ease, box-shadow .2s ease; }
+    .contact-card:hover { transform: translateY(-3px); box-shadow: 0 13px 32px rgba(25,65,88,.09); }
+    .contact-icon {
+      display: grid;
+      width: 45px;
+      height: 45px;
+      margin-bottom: 18px;
+      place-items: center;
+      color: var(--blue);
+      background: var(--sky);
+      border-radius: 12px;
+    }
+    .contact-card h3 { margin-bottom: 8px; font-size: 1.02rem; font-weight: 800; }
+    .contact-card p, .contact-card a { margin: 0; color: var(--muted); font-size: .91rem; line-height: 1.7; text-decoration: none; }
+    .contact-card a:hover { color: var(--blue); }
+    .card-link { display: inline-block; margin-top: 10px; color: var(--blue) !important; font-weight: 700; }
+
+    .form-card { padding: clamp(23px, 4vw, 38px); }
+    .form-card-gap { margin-bottom: 1.75rem; }
+    .form-card h2 { margin-bottom: 7px; font-size: 1.55rem; font-weight: 800; letter-spacing: -.6px; }
+    .form-intro { margin-bottom: 27px; color: var(--muted); font-size: .94rem; }
+    .form-label { margin-bottom: 7px; color: #314b5b; font-size: .85rem; font-weight: 700; }
+    .form-control, .form-select {
+      min-height: 47px;
+      border-color: #dfe8ee;
+      border-radius: 8px;
+      font-size: .92rem;
+    }
+    textarea.form-control { min-height: 125px; resize: vertical; }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 .2rem rgba(2,132,199,.12);
+    }
+    .privacy-note { color: #788b97; font-size: .78rem; }
+    .form-message { display: none; }
+
+    /* ===== Feedback Section Target & Highlight ===== */
+    #feedbackSection {
+      scroll-margin-top: 115px;
+      transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.3s ease;
+    }
+    #feedbackSection.fb-opened {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.25), 0 16px 36px rgba(2, 132, 199, 0.16);
+    }
+
+    .fb-title {
+      margin-bottom: 5px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -.5px;
+      color: var(--ink);
+    }
+    .fb-subtitle {
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+    .fb-stars {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fb-star {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      line-height: 1;
+      transition: transform .15s ease;
+    }
+    .fb-star:hover {
+      transform: scale(1.12);
+    }
+    .fb-star svg {
+      width: 31px;
+      height: 31px;
+      fill: transparent;
+      stroke: #647887;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: fill .2s ease, stroke .2s ease;
+    }
+    .fb-star.active svg,
+    .fb-star.hovered svg {
+      fill: #f59e0b;
+      stroke: #d97706;
+    }
+    .fb-email-group .input-group-text {
+      background-color: #eef4f8;
+      border-color: #dfe8ee;
+      color: #314b5b;
+      font-weight: 700;
+      min-width: 46px;
+      justify-content: center;
+      border-radius: 8px 0 0 8px;
+    }
+    .fb-email-group .form-control {
+      border-radius: 0 8px 8px 0;
+    }
+    .fb-status {
+      font-size: .88rem;
+      font-weight: 600;
+      min-height: 20px;
+      margin: 0;
+    }
+    .fb-status.error { color: #dc2626; }
+    .fb-status.success { color: #16a34a; }
+
+    /* ===== Instagram Social Showcase Section ===== */
+    .instagram-section {
+      background-color: #ffffff;
+      border-top: 1px solid rgba(2, 132, 199, 0.18);
+      padding: 3.5rem 0;
+      margin-top: 2rem;
+    }
+    .insta-sidebar {
+      border-right: 1px solid rgba(2, 132, 199, 0.25);
+      padding-right: 1.5rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 991.98px) {
+      .insta-sidebar {
+        border-right: none;
+        border-bottom: 1px solid rgba(2, 132, 199, 0.25);
+        padding-right: 0;
+        padding-bottom: 1.25rem;
+        margin-bottom: 1.5rem;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .insta-icon {
+      font-size: 1.5rem;
+      color: #0284c7;
+      line-height: 1;
+    }
+    .insta-label {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0c3559;
+      margin-top: 0.65rem;
+      margin-bottom: 0.2rem;
+    }
+    .insta-handle {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0284c7;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .insta-handle:hover {
+      color: #0369a1;
+      text-decoration: underline;
+    }
+    .gallery-wrapper {
+      position: relative;
+    }
+    .gallery-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 991.98px) {
+      .gallery-track {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 575.98px) {
+      .gallery-track {
+        grid-template-columns: 1fr;
+      }
+    }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4 / 4.3;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      background-color: #e2e8f0;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.8), transparent);
+      color: #ffffff;
+      padding: 1.5rem 0.85rem 0.65rem;
+      font-size: 0.8rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .gallery-item:hover .gallery-caption {
+      opacity: 1;
+    }
+    .carousel-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #0284c7;
+      border-radius: 4px;
+      background-color: #0284c7;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+    }
+    .carousel-nav-btn:hover {
+      background-color: #0369a1;
+      border-color: #0369a1;
+    }
+    .carousel-nav-btn:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+    .carousel-nav-prev {
+      left: 12px;
+    }
+    .carousel-nav-next {
+      right: 12px;
+    }
+
+    /* ===== Home.html Responsive Footer Styling ===== */
+    .footer-sky-heading {
+      color: #0284c7 !important;
+      letter-spacing: 0.6px;
+    }
+    .social-icons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      text-decoration: none !important;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .icon-whatsapp { color: #25D366; }
+    .icon-facebook { color: #1877F2; }
+    .icon-instagram { color: #E4405F; }
+    .icon-twitter { color: #1DA1F2; }
+    .icon-youtube { color: #FF0000; }
+
+    .social-icon-btn:hover {
+      transform: translateY(-3px);
+      background-color: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff !important;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+    }
+
+    footer a {
+      transition: color 0.2s ease;
+    }
+    footer a:hover {
+      color: #0284c7 !important;
+      text-decoration: underline !important;
+    }
+    @media (max-width: 767.98px) {
+      .hero { padding: 130px 0 65px; }
+      .hero h1 { letter-spacing: -1.8px; }
+      .contact-section { padding: 55px 0 65px; }
+      footer {
+        text-align: center;
+      }
+      .social-icons-row {
+        justify-content: center;
+      }
+      footer .ratio {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+    }
+    @media (max-width: 480px) {
+      .fb-star svg { width: 27px; height: 27px; }
+      #fbSubmitBtn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Responsive Navbar (Same as Home.html) ===== -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top my-3">
+    <div class="container custom-nav-container bg-dark rounded-pill px-4 py-2 shadow-lg align-items-center">
+      <a class="navbar-brand d-flex align-items-center text-decoration-none m-0" href="Home.html">
+        <img src="meinlogo1.jpeg" alt="Logo" width="30" height="30" class="me-2 object-fit-contain rounded-circle">
+        <span class="fw-bold fs-6 text-white">AscentPeak <span class="text-info">Adventures</span></span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="Home.html">Home</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="expeditions.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expeditions</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="expeditions.html#overview">Mountaineering Overview</a></li>
+              <li><a class="dropdown-item text-white" href="gear-techniques.html">Gear Techniques</a></li>
+              <li><a class="dropdown-item text-white" href="BOOKTRIP.html">Book Trips</a></li>
+              <li><a class="dropdown-item text-white" href="Blog.html">Blog</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#types">Types &amp; Styles</a></li>
+              <li><a class="dropdown-item text-white" href="mountain.diffulty.html">Mountain Difficulties</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#sheltering">Sheltering</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#hazards">Hazards</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="gallery.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Gallery</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="k2.html">K2 Mountain</a></li>
+              <li><a class="dropdown-item text-white" href="Kangchenjunga.html">Kangchenjunga Mountain</a></li>
+              <li><a class="dropdown-item text-white" href="nangaparbhat.html">Nanga Parbat</a></li>
+              <li><a class="dropdown-item text-white" href="everest.html">Mount Everest</a></li>
+              <li><a class="dropdown-item text-white" href="latest developements.html">Latest Developments</a></li>
+              <li><a class="dropdown-item text-white" href="news.html">Mountain News</a></li>
+              <li><a class="dropdown-item text-white" href="technology.html">Equipment &amp; Technology</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="about-us.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">About Us</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="GENERAL GUIDELINES.html">General Guidelines</a></li>
+              <li><a class="dropdown-item text-white" href="sitemap.html">SiteMap</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" aria-current="page" href="contact-us.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Contact Us</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="Complain.html">Complain</a></li>
+              <li><a class="dropdown-item text-white" href="Home.html#faq">FAQ</a></li>
+              <li><a class="dropdown-item text-white" href="#feedbackSection" id="navFeedbackLink">FeedBack</a></li>
+              <li><a class="dropdown-item text-white" href="Registration.html">Registration</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="d-lg-none text-secondary small mt-2 pt-2 border-top border-secondary">
+          <span class="text-white me-1">Visitors:</span> <span class="fw-bold text-info">10,234</span>
+        </div>
+      </div>
+
+      <div class="d-none d-lg-flex align-items-center text-secondary small">
+        <span class="text-white me-1">Visitors:</span> <span class="fw-bold text-info">10,234</span>
+      </div>
+    </div>
+  </nav>
+
+
+  <main>
+    <section class="hero" id="about">
+      <div class="container position-relative" style="z-index:1">
+        <div class="row align-items-center">
+          <div class="col-lg-9">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>AscentPeak Adventures Support &amp; Resolution</div>
+            <h1>Report your issue<br><span>We're here to</span> Fix it.</h1>
+            <p class="hero-copy">Faced an issue with a guide, gear, or booking? Share what went wrong, and our support team will review and resolve it promptly. Let us know so we can investigate and support you properly.</p>
+            <div class="hero-note">
+              <span class="note-icon" aria-hidden="true">↗</span>
+              <span>Fast response within 1–2 business days.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <div class="eyebrow mb-2"><span class="eyebrow-dot"></span> Get in touch</div>
+            <h2 class="section-heading">We'd love to hear from you.</h2>
+            <p class="section-subtitle mb-4">Questions about a route, the right gear, or other trip details? We're here to help you feel ready.</p>
+
+            <div class="row g-3">
+              <div class="col-sm-6 col-lg-12">
+                <article class="contact-card">
+                  <div class="contact-icon" aria-hidden="true">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  </div>
+                  <h3>Email our team</h3>
+                  <p>For trip questions and planning help</p>
+                  <a class="card-link" href="mailto:ascentpeakadventure123@gmail.com">ascentpeakadventure123@gmail.com</a>
+                </article>
+              </div>
+              <div class="col-sm-6 col-lg-12">
+                <article class="contact-card">
+                  <div class="contact-icon" aria-hidden="true">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.8 2.1Z"/></svg>
+                  </div>
+                  <h3>Call the office</h3>
+                  <p>Monday–Saturday, 9:00 AM–6:00 PM</p>
+                  <a class="card-link" href="tel:+923272511789">+92 327 2511789</a>
+                </article>
+              </div>
+              <div class="col-sm-6 col-lg-12">
+                <article class="contact-card">
+                  <div class="contact-icon" aria-hidden="true">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                  </div>
+                  <h3>Asia office</h3>
+                  <p>Aptech Scheme 33 Campus,<br>Karachi, Pakistan</p>
+                  <a class="card-link" href="https://maps.google.com/?q=Scheme+33+Karachi" target="_blank" rel="noopener noreferrer">Get directions&nbsp; →</a>
+                </article>
+              </div>
+              <div class="col-sm-6 col-lg-12">
+                <article class="contact-card">
+                  <div class="contact-icon" aria-hidden="true">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                  </div>
+                  <h3>Europe office</h3>
+                  <p>Rue des Alpes 14,<br>Chamonix-Mont-Blanc, France</p>
+                  <a class="card-link" href="https://maps.google.com/?q=Chamonix+Mont+Blanc+France" target="_blank" rel="noopener noreferrer">Get directions&nbsp; →</a>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <!-- Separate Complaint Card (Top) -->
+            <div class="form-card form-card-gap" id="complaintSection">
+              <h2>Submit a complaint</h2>
+              <p class="form-intro">Share the details of your complaint and our support team will review and respond promptly.</p>
+              <div class="alert alert-success form-message" id="formMessage" role="status" aria-live="polite"></div>
+              <form id="contactForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="fullName">Your name</label>
+                    <input class="form-control" id="fullName" name="name" type="text" placeholder="e.g. Alex Morgan" autocomplete="name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="email">Email address</label>
+                    <input class="form-control" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="complaintCategory">What is your complaint about?</label>
+                    <select class="form-select" id="complaintCategory" name="complaintCategory" required>
+                      <option value="" selected disabled>Choose a complaint category</option>
+                      <option>Guides</option>
+                      <option>Community</option>
+                      <option>Equipment</option>
+                      <option>Booking &amp; Itinerary Issues</option>
+                      <option>Billing &amp; Refunds</option>
+                      <option>Safety &amp; Permits</option>
+                      <option>Other Complaint</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="message">Describe your complaint</label>
+                    <textarea class="form-control" id="message" name="message" placeholder="Tell us what went wrong, relevant dates, booking reference, or any details that can help us resolve this..." required></textarea>
+                  </div>
+                  <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 pt-1">
+                    <span class="privacy-note">Your complaint stays confidential. We typically respond within 1–2 business days.</span>
+                    <button class="btn btn-summit flex-shrink-0" type="submit">Submit complaint&nbsp; →</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- Separate Feedback Card (Target ID = feedbackSection) -->
+            <div class="form-card" id="feedbackSection">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1">
+                <h2 class="fb-title mb-0">Feedback form</h2>
+                <span class="badge bg-info text-dark rounded-pill px-3 py-1">Rate Your Experience</span>
+              </div>
+              <p class="fb-subtitle">Please share your opinion to help us improve our expeditions and services</p>
+
+              <form id="feedbackForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label d-block">Rate our services!</label>
+                    <div class="fb-stars" id="starContainer" role="radiogroup" aria-label="Rate our services">
+                      <button type="button" class="fb-star" data-value="1" aria-label="1 star">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                      </button>
+                      <button type="button" class="fb-star" data-value="2" aria-label="2 stars">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                      </button>
+                      <button type="button" class="fb-star" data-value="3" aria-label="3 stars">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                      </button>
+                      <button type="button" class="fb-star" data-value="4" aria-label="4 stars">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                      </button>
+                      <button type="button" class="fb-star" data-value="5" aria-label="5 stars">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                      </button>
+                    </div>
+                    <input type="hidden" name="rating" id="ratingInput" value="0">
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label" for="improvementText">What can be improved?</label>
+                    <textarea class="form-control" id="improvementText" name="message" placeholder="Let us know what can be done better" required></textarea>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label" for="fbUserEmail">Your email</label>
+                    <div class="input-group fb-email-group">
+                      <span class="input-group-text">@</span>
+                      <input type="email" class="form-control" id="fbUserEmail" name="user_email" placeholder="Your email" required>
+                    </div>
+                  </div>
+
+                  <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 pt-1">
+                    <p id="fbStatusMsg" class="fb-status" aria-live="polite"></p>
+                    <button type="submit" id="fbSubmitBtn" class="btn btn-summit flex-shrink-0">SUBMIT</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Instagram Social Showcase Section ===== -->
+  <section class="instagram-section" aria-label="Instagram Gallery">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-12 col-lg-2">
+          <div class="insta-sidebar">
+            <div>
+              <i class="bi bi-instagram insta-icon" aria-hidden="true"></i>
+              <div class="insta-label">FOLLOW US ON<br class="d-none d-lg-inline"> INSTAGRAM</div>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="insta-handle">@AscentPeak Adventures</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-10">
+          <div class="gallery-wrapper">
+            <button type="button" class="carousel-nav-btn carousel-nav-prev" id="galleryPrevBtn" aria-label="Previous photos">
+              <i class="bi bi-chevron-left fs-5"></i>
+            </button>
+
+            <div class="gallery-track" id="galleryTrack"></div>
+
+            <button type="button" class="carousel-nav-btn carousel-nav-next" id="galleryNextBtn" aria-label="Next photos">
+              <i class="bi bi-chevron-right fs-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Responsive Footer (Same as Home.html) ===== -->
+  <footer class="bg-dark text-white pt-5 pb-3">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Our Journey</h5>
+          <p class="small text-white mb-4">
+            AscentPeak Adventures began with a passion to conquer the highest peaks and share professional mountaineering knowledge worldwide. We connect climbers with safe trails, expert training, and real-time tracking solutions.
+          </p>
+
+          <div class="footer-follow-box">
+            <h6 class="text-uppercase fw-bold mb-3 footer-sky-heading">Follow This Accounts</h6>
+            <div class="social-icons-row">
+              <a href="https://wa.me/923272511789" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-whatsapp" aria-label="WhatsApp" title="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-facebook" aria-label="Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-instagram" aria-label="Instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-twitter" aria-label="Twitter" title="Twitter">
+                <i class="fa-brands fa-twitter"></i>
+              </a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-youtube" aria-label="YouTube" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Quick Links</h5>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="Home.html" class="text-decoration-none text-white">Home</a></li>
+            <li class="mb-2"><a href="expeditions.html" class="text-decoration-none text-white">Expeditions</a></li>
+            <li class="mb-2"><a href="gallery.html" class="text-decoration-none text-white">Gallery</a></li>
+            <li class="mb-2"><a href="about-us.html" class="text-decoration-none text-white">About Us</a></li>
+            <li class="mb-2"><a href="contact-us.html" class="text-decoration-none text-white">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Contact Us &amp; Location</h5>
+          <p class="small text-white mb-1"><strong>Phone:</strong> <a href="https://wa.me/923272511789" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-white">+92 3272511789</a></p>
+          <p class="small text-white mb-1"><strong>Email:</strong> <a href="mailto:ascentpeakadventure123@gmail.com" class="text-decoration-none text-white">ascentpeakadventure123@gmail.com</a></p>
+          <p class="small text-white mb-2"><strong>Location:</strong> Aptech Scheme 33, Karachi</p>
+          <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm mt-2">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.664448557545!2d67.1325!3d24.9121!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDU0JzQzLjYiTiA2N8KwMDcnNTcuMCJF!5e0!3m2!1sen!2spk!4v1620000000000!5m2!1sen!2spk" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-12">
+          <hr class="border-secondary my-3">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <h6 class="text-info fw-bold text-uppercase mb-0">Sub Pages:</h6>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="sitemap.html" class="text-decoration-none text-light small">Sitemap</a>
+              <a href="timeline-details.html" class="text-decoration-none text-light small">Timeline Details</a>
+              <a href="gear-techniques.html" class="text-decoration-none text-light small">Gear &amp; Techniques</a>
+              <a href="latest developements.html" class="text-decoration-none text-light small">Latest Developments</a>
+              <a href="GENERAL GUIDELINES.html" class="text-decoration-none text-light small">General Guidelines</a>
+              <a href="Blog.html" class="text-decoration-none text-light small">Blog</a>
+              <a href="mountain.diffulty.html" class="text-decoration-none text-light small">Mountain Difficulties</a>
+              <a href="BOOKTRIP.html" class="text-decoration-none text-light small">Book a Trip</a>
+              <a href="Registration.html" class="text-decoration-none text-light small">Registration</a>
+              <a href="#feedbackSection" class="text-decoration-none text-light small">Feedback</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-secondary my-4">
+
+      <div class="row align-items-center">
+        <div class="col-12 col-md-6 text-center text-md-start small text-white mb-2 mb-md-0">
+          <span id="live-ticker">Loading Live Time...</span>
+        </div>
+        <div class="col-12 col-md-6 text-center text-md-end small text-info">
+          Branch: <span class="fw-bold text-white">Scheme 33 Campus</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script>
+    // Initialize EmailJS globally
+    (function () {
+      if (window.emailjs) {
+        emailjs.init("r5GnEXrrKKDVsFN-u");
+      }
+    })();
+
+    // Function to highlight & scroll cleanly to Feedback Section
+    function openAndHighlightFeedback(shouldFocus) {
+      const fbSection = document.getElementById("feedbackSection");
+      if (!fbSection) return;
+
+      fbSection.scrollIntoView({ behavior: "smooth", block: "center" });
+      fbSection.classList.add("fb-opened");
+
+      if (shouldFocus) {
+        const improvementInput = document.getElementById("improvementText");
+        if (improvementInput) {
+          setTimeout(() => improvementInput.focus({ preventScroll: true }), 450);
+        }
+      }
+
+      setTimeout(() => {
+        fbSection.classList.remove("fb-opened");
+      }, 2800);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      // Desktop par main dropdown parent link par click karne se uska page khulega
+      document.querySelectorAll(".navbar .nav-link.dropdown-toggle").forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (window.innerWidth >= 992) {
+            const targetUrl = this.getAttribute("href");
+            if (targetUrl && targetUrl !== "#") {
+              window.location.href = targetUrl;
+            }
+          }
+        });
+      });
+
+      // Handle clicking FeedBack inside Complain.html navbar or footer
+      document.querySelectorAll('a[href="#feedbackSection"]').forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          history.replaceState(null, "", "#feedbackSection");
+          openAndHighlightFeedback(true);
+
+          // Close mobile navbar if open
+          const navCollapse = document.getElementById("navbarNav");
+          if (navCollapse && navCollapse.classList.contains("show")) {
+            const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+            if (bsCollapse) bsCollapse.hide();
+          }
+        });
+      });
+
+      // Detect arrival from Home.html or any other page via hash, query param, or sessionStorage
+      const urlParams = new URLSearchParams(window.location.search);
+      const cameFromFeedbackLink =
+        window.location.hash === "#feedbackSection" ||
+        urlParams.get("tab") === "feedback" ||
+        urlParams.get("open") === "feedback" ||
+        sessionStorage.getItem("openFeedbackSection") === "true";
+
+      if (cameFromFeedbackLink) {
+        sessionStorage.removeItem("openFeedbackSection");
+        setTimeout(() => {
+          openAndHighlightFeedback(true);
+        }, 250);
+      }
+    });
+
+    // Footer Live Pakistan Date & Time Ticker
+    function updateLiveTicker() {
+      const now = new Date();
+      const options = {
+        timeZone: "Asia/Karachi",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      };
+      const pakistanDateTime = now.toLocaleString("en-US", options);
+      const tickerElement = document.getElementById("live-ticker");
+      if (tickerElement) {
+        tickerElement.innerText = `CURRENT DATE & TIME: ${pakistanDateTime} | Pakistan Standard Time`;
+      }
+    }
+    updateLiveTicker();
+    setInterval(updateLiveTicker, 1000);
+
+    // Instagram Gallery Carousel
+    document.addEventListener("DOMContentLoaded", () => {
+      const galleryPhotos = [
+        {
+          url: "https://images.pexels.com/photos/869258/pexels-photo-869258.jpeg?auto=compress&cs=tinysrgb&w=800",
+          caption: "Climbers ascending a steep snow and ice ridge"
+        },
+        {
+          url: "https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg?auto=compress&cs=tinysrgb&w=800",
+          caption: "Jagged snow-covered ice mountain peaks at sunrise"
+        },
+        {
+          url: "https://images.pexels.com/photos/2398220/pexels-photo-2398220.jpeg?auto=compress&cs=tinysrgb&w=800",
+          caption: "High-altitude base camp pitched on deep snow"
+        },
+        {
+          url: "https://images.pexels.com/photos/2437299/pexels-photo-2437299.jpeg?auto=compress&cs=tinysrgb&w=800",
+          caption: "Mountaineer pushing toward the frozen summit"
+        },
+        {
+          url: "https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg?auto=compress&cs=tinysrgb&w=800",
+          caption: "Glacier ice walls and winter alpine terrain"
+        },
+        {
+          url: "https://images.pexels.com/photos/1687845/pexels-photo-1687845.jpeg?auto=compress&cs=tinysrgb&w=800",
+          caption: "Night expedition camp under snowy peaks"
+        }
+      ];
+
+      let currentGalleryIndex = 0;
+      const galleryTrack = document.getElementById("galleryTrack");
+      const prevBtn = document.getElementById("galleryPrevBtn");
+      const nextBtn = document.getElementById("galleryNextBtn");
+
+      if (!galleryTrack || !prevBtn || !nextBtn) return;
+
+      function getVisibleCount() {
+        if (window.innerWidth < 576) return 1;
+        if (window.innerWidth < 992) return 2;
+        return 4;
+      }
+
+      function renderGallery() {
+        const visibleCount = getVisibleCount();
+        galleryTrack.innerHTML = "";
+
+        for (let i = 0; i < visibleCount; i++) {
+          const photoIndex = (currentGalleryIndex + i) % galleryPhotos.length;
+          const photo = galleryPhotos[photoIndex];
+
+          const item = document.createElement("div");
+          item.className = "gallery-item";
+          item.innerHTML = `
+            <img src="${photo.url}" alt="${photo.caption}" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x650/0284c7/ffffff?text=Alpine+Ascents'">
+            <div class="gallery-caption">${photo.caption}</div>
+          `;
+          galleryTrack.appendChild(item);
+        }
+      }
+
+      prevBtn.addEventListener("click", () => {
+        currentGalleryIndex = (currentGalleryIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+        renderGallery();
+      });
+
+      nextBtn.addEventListener("click", () => {
+        currentGalleryIndex = (currentGalleryIndex + 1) % galleryPhotos.length;
+        renderGallery();
+      });
+
+      window.addEventListener("resize", renderGallery);
+      renderGallery();
+    });
+
+    // Complaint Form Handler
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const category = document.getElementById("complaintCategory").value;
+      const complaintMsg = document.getElementById("message").value.trim();
+      const messageBox = document.getElementById("formMessage");
+
+      const btn = this.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+
+      emailjs.send("service_acpfucg", "template_hy5brze", {
+        name: name,
+        user_email: email,
+        rating: "Complaint - " + category,
+        message: complaintMsg
+      }).then(function () {
+        messageBox.className = "alert alert-success form-message";
+        messageBox.textContent = `Thanks, ${name}! Your complaint regarding "${category}" has been sent. We will reply in 1-2 business days.`;
+        messageBox.style.display = "block";
+        document.getElementById("contactForm").reset();
+        messageBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }).catch(function (err) {
+        console.error(err);
+        messageBox.className = "alert alert-danger form-message";
+        messageBox.textContent = "Failed to send complaint. Please check your internet or EmailJS configuration and try again.";
+        messageBox.style.display = "block";
+      }).finally(function () {
+        btn.disabled = false;
+        btn.textContent = "Submit complaint  →";
+      });
+    });
+
+    // Feedback Form + EmailJS Integration
+    (function () {
+      const EMAILJS_SERVICE_ID = "service_acpfucg";
+      const EMAILJS_TEMPLATE_ID = "template_hy5brze";
+
+      const stars = document.querySelectorAll(".fb-star");
+      const ratingInput = document.getElementById("ratingInput");
+      const feedbackForm = document.getElementById("feedbackForm");
+      const improvementText = document.getElementById("improvementText");
+      const fbUserEmail = document.getElementById("fbUserEmail");
+      const fbStatusMsg = document.getElementById("fbStatusMsg");
+      const fbSubmitBtn = document.getElementById("fbSubmitBtn");
+
+      let selectedRating = 0;
+
+      function renderStars(activeCount, hoverCount = 0) {
+        stars.forEach((star) => {
+          const val = Number(star.getAttribute("data-value"));
+          star.classList.toggle("active", val <= activeCount);
+          star.classList.toggle("hovered", hoverCount > 0 && val <= hoverCount);
+        });
+      }
+
+      stars.forEach((star) => {
+        star.addEventListener("mouseenter", function () {
+          renderStars(selectedRating, Number(this.getAttribute("data-value")));
+        });
+        star.addEventListener("mouseleave", function () {
+          renderStars(selectedRating, 0);
+        });
+        star.addEventListener("click", function () {
+          selectedRating = Number(this.getAttribute("data-value"));
+          ratingInput.value = selectedRating;
+          renderStars(selectedRating, 0);
+        });
+      });
+
+      function showFbStatus(text, type) {
+        fbStatusMsg.textContent = text;
+        fbStatusMsg.className = "fb-status " + type;
+      }
+
+      feedbackForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const msgVal = improvementText.value.trim();
+        const emailVal = fbUserEmail.value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (selectedRating === 0) {
+          showFbStatus("Please select a star rating first.", "error");
+          return;
+        }
+        if (!msgVal) {
+          showFbStatus("Please write what can be improved.", "error");
+          improvementText.focus();
+          return;
+        }
+        if (!emailRegex.test(emailVal)) {
+          showFbStatus("Please enter a valid email address.", "error");
+          fbUserEmail.focus();
+          return;
+        }
+
+        fbSubmitBtn.disabled = true;
+        fbSubmitBtn.textContent = "SENDING...";
+        showFbStatus("", "");
+
+        emailjs
+          .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            name: emailVal,
+            rating: `${selectedRating} / 5 Stars`,
+            message: msgVal,
+            user_email: emailVal
+          })
+          .then(function () {
+            showFbStatus("Thank you! Your feedback has been sent successfully.", "success");
+            feedbackForm.reset();
+            selectedRating = 0;
+            ratingInput.value = "0";
+            renderStars(0, 0);
+          })
+          .catch(function (err) {
+            console.error("EmailJS Error:", err);
+            showFbStatus("Failed to send feedback. Please try again.", "error");
+          })
+          .finally(function () {
+            fbSubmitBtn.disabled = false;
+            fbSubmitBtn.textContent = "SUBMIT";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

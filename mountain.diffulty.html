@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mountain Difficulty | AscentPeak Adventures</title>
+  <link rel="shortcut icon" href="logo1.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    html {
+      scroll-padding-top: 110px;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #18334b;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ===== Responsive Navbar ===== */
+    .custom-nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .navbar-nav .nav-link {
+      transition: all 0.3s ease-in-out;
+      padding-left: 15px !important;
+      padding-right: 15px !important;
+      color: #fff !important;
+    }
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #0dcaf0 !important;
+    }
+    .dropdown-menu {
+      background-color: #212529 !important;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .dropdown-item {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .dropdown-item:hover {
+      background-color: #0dcaf0 !important;
+      color: #000 !important;
+    }
+
+    @media (max-width: 991.98px) {
+      .custom-nav-container {
+        width: 94% !important;
+        border-radius: 16px !important;
+        padding: 10px 18px !important;
+      }
+      .navbar-collapse {
+        margin-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        padding-top: 10px;
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+      .navbar-nav .dropdown-menu {
+        border: none;
+        padding-left: 15px;
+        background-color: rgba(255, 255, 255, 0.04) !important;
+        border-radius: 8px;
+        margin-bottom: 6px;
+      }
+    }
+    @media (min-width: 992px) {
+      .navbar .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0;
+      }
+    }
+    @media (max-width: 420px) {
+      .navbar-brand span {
+        font-size: 0.92rem !important;
+      }
+      .navbar-brand img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    /* Top Ice Mountain Hero Header */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      min-height: 560px;
+      background: linear-gradient(rgba(12, 36, 56, 0.55), rgba(12, 36, 56, 0.65)), url('https://i.natgeofe.com/n/21db17f6-81d6-4127-85d4-6785a57b3616/climb-mount-denali-alaska.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 95px 20px 40px;
+      color: #ffffff;
+    }
+    .hero-banner h1 {
+      font-size: clamp(32px, 4.5vw, 54px);
+      font-weight: 800;
+      margin: 0 0 14px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    .hero-banner p {
+      font-size: clamp(15px, 1.5vw, 18px);
+      max-width: 650px;
+      margin: 0 0 26px;
+      color: #e2f1fc;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+    .book-trip-btn {
+      display: inline-block;
+      background: #087eae;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 13px 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .book-trip-btn:hover {
+      background: #06638a;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .page-wrap { padding: 36px 22px 28px; background: #ffffff; }
+    .section-title { font-size: 24px; font-weight: 800; margin: 0 0 8px; background: #d7e6f3; display: inline-block; padding: 7px 15px; border-radius: 8px; }
+    .section-sub { color: #61798d; font-size: 14px; margin-bottom: 18px; }
+    .peak-card { height: 100%; background: #dcecf8; border: 1px solid #c8dfef; border-radius: 13px; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+    .peak-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(27, 69, 99, .16); }
+    .peak-card img { display: block; width: 100%; height: 175px; object-fit: cover; transition: transform .4s; }
+    .peak-card:hover img { transform: scale(1.04); }
+    .peak-image { overflow: hidden; }
+    .peak-content { padding: 14px; }
+    .peak-tag { display: inline-block; background: #c5e4f6; color: #145477; border-radius: 30px; padding: 4px 10px; font-size: 11px; font-weight: 700; margin-bottom: 8px; }
+    .peak-content h3 { font-size: 18px; font-weight: 800; margin: 0 0 8px; color: #123653; }
+    .peak-content p { font-size: 13px; line-height: 1.55; margin: 0 0 7px; color: #496579; }
+    .peak-content strong { color: #21465f; }
+    .stars { color: #df914c; letter-spacing: 1px; }
+    .details-btn { background: #087eae; color: #fff; border: 0; border-radius: 7px; padding: 7px 13px; font-size: 12px; font-weight: 700; margin-top: 8px; cursor: pointer; }
+    .details-btn:hover { background: #075f86; color: #fff; }
+    .info-panel { height: 100%; background: #dcecf8; border: 1px solid #c8dfef; border-radius: 13px; padding: 18px; }
+    .route-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .route-item { background: #edf7fd; border: 1px solid #cfe4f2; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: 700; color: #21465f; }
+    .route-item small { display: block; color: #688398; font-weight: 400; margin-top: 4px; }
+    .map-frame { width: 100%; height: 560px; overflow: hidden; border-radius: 13px; border: 1px solid #c8dfef; box-shadow: 0 6px 18px rgba(27, 69, 99, .10); }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .modal-content { background: #eaf6ff; border: 1px solid #c8dfef; border-radius: 13px; }
+    .modal-header { border-bottom: 1px solid #c8dfef; }
+    .modal-footer { border-top: 1px solid #c8dfef; }
+    .modal-title { font-weight: 800; color: #123653; }
+    .modal-body p { font-size: 14px; line-height: 1.7; color: #496579; }
+    .btn-primary { background: #087eae; border-color: #087eae; }
+    .btn-primary:hover { background: #075f86; border-color: #075f86; }
+
+    @media (max-width: 767.98px) {
+      .hero-banner { min-height: 360px; padding: 85px 16px 30px; }
+      .page-wrap { padding: 24px 12px 20px; }
+      .section-title { font-size: 21px; }
+      .peak-card img { height: 190px; }
+      .map-frame { height: 380px; }
+      .route-list { grid-template-columns: 1fr; }
+    }
+
+    /* ===== Instagram Social Showcase Section ===== */
+    .instagram-section {
+      background-color: #ffffff;
+      border-top: 1px solid rgba(2, 132, 199, 0.18);
+      padding: 3.5rem 0;
+      margin-top: 2rem;
+    }
+    .insta-sidebar {
+      border-right: 1px solid rgba(2, 132, 199, 0.25);
+      padding-right: 1.5rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 991.98px) {
+      .insta-sidebar {
+        border-right: none;
+        border-bottom: 1px solid rgba(2, 132, 199, 0.25);
+        padding-right: 0;
+        padding-bottom: 1.25rem;
+        margin-bottom: 1.5rem;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .insta-icon {
+      font-size: 1.5rem;
+      color: #0284c7;
+      line-height: 1;
+    }
+    .insta-label {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0c3559;
+      margin-top: 0.65rem;
+      margin-bottom: 0.2rem;
+    }
+    .insta-handle {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0284c7;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .insta-handle:hover {
+      color: #0369a1;
+      text-decoration: underline;
+    }
+    .gallery-wrapper { position: relative; }
+    .gallery-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 991.98px) {
+      .gallery-track { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 575.98px) {
+      .gallery-track { grid-template-columns: 1fr; }
+    }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4 / 4.3;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      background-color: #e2e8f0;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.8), transparent);
+      color: #ffffff;
+      padding: 1.5rem 0.85rem 0.65rem;
+      font-size: 0.8rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .gallery-item:hover .gallery-caption { opacity: 1; }
+    .carousel-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #0284c7;
+      border-radius: 4px;
+      background-color: #0284c7;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+    }
+    .carousel-nav-btn:hover { background-color: #0369a1; border-color: #0369a1; }
+    .carousel-nav-btn:active { transform: translateY(-50%) scale(0.96); }
+    .carousel-nav-prev { left: 12px; }
+    .carousel-nav-next { right: 12px; }
+
+    /* ===== Responsive Footer Styling ===== */
+    .footer-sky-heading {
+      color: #0284c7 !important;
+      letter-spacing: 0.6px;
+    }
+    .social-icons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      text-decoration: none !important;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .icon-whatsapp { color: #25D366; }
+    .icon-facebook { color: #1877F2; }
+    .icon-instagram { color: #E4405F; }
+    .icon-twitter { color: #1DA1F2; }
+    .icon-youtube { color: #FF0000; }
+
+    .social-icon-btn:hover {
+      transform: translateY(-3px);
+      background-color: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff !important;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+    }
+
+    footer a {
+      transition: color 0.2s ease;
+    }
+    footer a:hover {
+      color: #0284c7 !important;
+      text-decoration: underline !important;
+    }
+    @media (max-width: 767.98px) {
+      footer { text-align: center; }
+      .social-icons-row { justify-content: center; }
+      footer .ratio { max-width: 420px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Responsive Navbar ===== -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top my-3">
+    <div class="container custom-nav-container bg-dark rounded-pill px-4 py-2 shadow-lg align-items-center">
+      <a class="navbar-brand d-flex align-items-center text-decoration-none m-0" href="Home.html">
+        <img src="meinlogo1.jpeg" alt="Logo" width="30" height="30" class="me-2 object-fit-contain rounded-circle">
+        <span class="fw-bold fs-6 text-white">AscentPeak <span class="text-info">Adventures</span></span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="Home.html">Home</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" aria-current="page" href="expeditions.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expeditions</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="expeditions.html#overview">Mountaineering Overview</a></li>
+              <li><a class="dropdown-item text-white" href="gear-techniques.html">Gear Techniques</a></li>
+              <li><a class="dropdown-item text-white" href="BOOKTRIP.html">Book Trips</a></li>
+              <li><a class="dropdown-item text-white" href="Blog.html">Blog</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#types">Types &amp; Styles</a></li>
+              <li><a class="dropdown-item text-white" href="mountain.diffulty.html">Mountain Difficulties</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#sheltering">Sheltering</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#hazards">Hazards</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="gallery.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Gallery</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="k2.html">K2 Mountain</a></li>
+              <li><a class="dropdown-item text-white" href="Kangchenjunga.html">Kangchenjunga Mountain</a></li>
+              <li><a class="dropdown-item text-white" href="nangaparbhat.html">Nanga Parbat</a></li>
+              <li><a class="dropdown-item text-white" href="everest.html">Mount Everest</a></li>
+              <li><a class="dropdown-item text-white" href="Gasherbrum.html">Gasherbrum Massif</a></li>
+              <li><a class="dropdown-item text-white" href="latest developements.html">Latest Developments</a></li>
+              <li><a class="dropdown-item text-white" href="news.html">Mountain News</a></li>
+              <li><a class="dropdown-item text-white" href="technology.html">Equipment &amp; Technology</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="about-us.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">About Us</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="GENERAL GUIDELINES.html">General Guidelines</a></li>
+              <li><a class="dropdown-item text-white" href="sitemap.html">SiteMap</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="contact-us.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Contact Us</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="Complain.html">Complain</a></li>
+              <li><a class="dropdown-item text-white" href="Home.html#faq">FAQ</a></li>
+              <li><a class="dropdown-item text-white" href="Complain.html?tab=feedback#feedbackSection">FeedBack</a></li>
+              <li><a class="dropdown-item text-white" href="Registration.html">Registration</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="d-lg-none text-secondary small mt-2 pt-2 border-top border-secondary">
+          <span class="text-white me-1">Visitors:</span> <span class="fw-bold text-info">10,234</span>
+        </div>
+      </div>
+
+      <div class="d-none d-lg-flex align-items-center text-secondary small">
+        <span class="text-white me-1">Visitors:</span> <span class="fw-bold text-info">10,234</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Top Ice Mountain Hero Header -->
+  <header class="hero-banner">
+    <h1>Mountain Difficulty</h1>
+    <p>Explore the Himalayas, compare climbing difficulty, and choose your next mountain adventure.</p>
+    <a href="BOOKTRIP.html" class="book-trip-btn">Book Your Trip</a>
+  </header>
+
+  <div class="container-fluid page-wrap">
+    <section class="mb-4">
+      <h2 class="section-title">Mountain Difficulty</h2>
+      <p class="section-sub">Discover 16 Himalayan adventures, from scenic high-altitude treks to demanding technical expeditions.</p>
+      <div class="row g-3" id="peakCards"></div>
+    </section>
+
+    <section class="row g-3 mt-2 align-items-stretch">
+      <div class="col-lg-4">
+        <div class="info-panel">
+          <h2 class="section-title">Ideal Itineraries</h2>
+          <p class="section-sub">Popular routes and mountain experiences across Nepal.</p>
+          <div class="route-list">
+            <div class="route-item">Mera Peak<small>High-altitude trekking peak</small></div>
+            <div class="route-item">Island Peak<small>Glacier and summit ridge climb</small></div>
+            <div class="route-item">Everest Base Camp<small>Classic Himalayan trekking route</small></div>
+            <div class="route-item">Gokyo Lakes<small>Glacial lakes and panoramic views</small></div>
+            <div class="route-item">Lobuche Peak<small>Steep alpine climbing challenge</small></div>
+            <div class="route-item">Three Passes Trek<small>Remote high mountain crossings</small></div>
+            <div class="route-item">Annapurna Base Camp<small>Dramatic glacial amphitheater trek</small></div>
+            <div class="route-item">Annapurna Circuit<small>Diverse landscapes and Thorong</small></div>
+            <div class="route-item">Manaslu Circuit<small>Remote trail around the eighth-highest</small></div>
+            <div class="route-item">Langtang Valley<small>Scenic valley and Tamang heritage</small></div>
+            <div class="route-item">Ghorepani Poon Hill<small>Iconic Himalayan sunrise viewpoint</small></div>
+            <div class="route-item">Upper Mustang<small>Ancient walled kingdom and desert</small></div>
+            <div class="route-item">Kanchenjunga Base Camp<small>Wilderness trek to the third-highest</small></div>
+            <div class="route-item">Mardi Himal<small>Quiet ridge walk with Machapuchare</small></div>
+            <div class="route-item">Ama Dablam<small>Iconic technical Himalayan pyramid</small></div>
+            <div class="route-item">Chulu West<small>High-altitude snow climb</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="info-panel">
+          <h2 class="section-title">Explore the Khumbu Region</h2>
+          <p class="section-sub">View the Himalayan region and surrounding mountain routes.</p>
+          <div class="map-frame">
+            <iframe title="Khumbu Himalaya Nepal map" loading="lazy" src="https://maps.google.com/maps?q=Khumbu%20Himalaya%20Nepal&hl=en&z=8&output=embed" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="peakModals"></div>
+
+  <!-- ===== Instagram Social Showcase Section (Above Footer) ===== -->
+  <section class="instagram-section" aria-label="Instagram Gallery">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-12 col-lg-2">
+          <div class="insta-sidebar">
+            <div>
+              <i class="bi bi-instagram insta-icon" aria-hidden="true"></i>
+              <div class="insta-label">FOLLOW US ON<br class="d-none d-lg-inline"> INSTAGRAM</div>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="insta-handle">@AscentPeak Adventures</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-10">
+          <div class="gallery-wrapper">
+            <button type="button" class="carousel-nav-btn carousel-nav-prev" id="galleryPrevBtn" aria-label="Previous photos">
+              <i class="bi bi-chevron-left fs-5"></i>
+            </button>
+
+            <div class="gallery-track" id="galleryTrack"></div>
+
+            <button type="button" class="carousel-nav-btn carousel-nav-next" id="galleryNextBtn" aria-label="Next photos">
+              <i class="bi bi-chevron-right fs-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Responsive Footer ===== -->
+  <footer class="bg-dark text-white pt-5 pb-3">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Our Journey</h5>
+          <p class="small text-white mb-4">
+            AscentPeak Adventures began with a passion to conquer the highest peaks and share professional mountaineering knowledge worldwide. We connect climbers with safe trails, expert training, and real-time tracking solutions.
+          </p>
+
+          <div class="footer-follow-box">
+            <h6 class="text-uppercase fw-bold mb-3 footer-sky-heading">Follow This Accounts</h6>
+            <div class="social-icons-row">
+              <a href="https://wa.me/923272511789" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-whatsapp" aria-label="WhatsApp" title="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-facebook" aria-label="Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-instagram" aria-label="Instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-twitter" aria-label="Twitter" title="Twitter">
+                <i class="fa-brands fa-twitter"></i>
+              </a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-youtube" aria-label="YouTube" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Quick Links</h5>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="Home.html" class="text-decoration-none text-white">Home</a></li>
+            <li class="mb-2"><a href="expeditions.html" class="text-decoration-none text-white">Expeditions</a></li>
+            <li class="mb-2"><a href="gallery.html" class="text-decoration-none text-white">Gallery</a></li>
+            <li class="mb-2"><a href="about-us.html" class="text-decoration-none text-white">About Us</a></li>
+            <li class="mb-2"><a href="contact-us.html" class="text-decoration-none text-white">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Contact Us &amp; Location</h5>
+          <p class="small text-white mb-1"><strong>Phone:</strong> <a href="https://wa.me/923272511789" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-white">+92 3272511789</a></p>
+          <p class="small text-white mb-1"><strong>Email:</strong> <a href="mailto:ascentpeakadventure123@gmail.com" class="text-decoration-none text-white">ascentpeakadventure123@gmail.com</a></p>
+          <p class="small text-white mb-2"><strong>Location:</strong> Aptech Scheme 33, Karachi</p>
+          <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm mt-2">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.664448557545!2d67.1325!3d24.9121!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDU0JzQzLjYiTiA2N8KwMDcnNTcuMCJF!5e0!3m2!1sen!2spk!4v1620000000000!5m2!1sen!2spk" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-12">
+          <hr class="border-secondary my-3">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <h6 class="text-info fw-bold text-uppercase mb-0">Sub Pages:</h6>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="sitemap.html" class="text-decoration-none text-light small">Sitemap</a>
+              <a href="timeline-details.html" class="text-decoration-none text-light small">Timeline Details</a>
+              <a href="gear-techniques.html" class="text-decoration-none text-light small">Gear &amp; Techniques</a>
+              <a href="latest developements.html" class="text-decoration-none text-light small">Latest Developments</a>
+              <a href="GENERAL GUIDELINES.html" class="text-decoration-none text-light small">General Guidelines</a>
+              <a href="Blog.html" class="text-decoration-none text-light small">Blog</a>
+              <a href="mountain.diffulty.html" class="text-decoration-none text-light small">Mountain Difficulties</a>
+              <a href="BOOKTRIP.html" class="text-decoration-none text-light small">Book a Trip</a>
+              <a href="Registration.html" class="text-decoration-none text-light small">Registration</a>
+              <a href="Complain.html?tab=feedback#feedbackSection" class="text-decoration-none text-light small">Feedback</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-secondary my-4">
+
+      <div class="row align-items-center">
+        <div class="col-12 col-md-6 text-center text-md-start small text-white mb-2 mb-md-0">
+          <span id="live-ticker">Loading Live Time...</span>
+        </div>
+        <div class="col-12 col-md-6 text-center text-md-end small text-info">
+          Branch: <span class="fw-bold text-white">Scheme 33 Campus</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Desktop par main dropdown parent link par click karne se uska page khulega
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.navbar .nav-link.dropdown-toggle').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (window.innerWidth >= 992) {
+            const targetUrl = this.getAttribute('href');
+            if (targetUrl && targetUrl !== '#') {
+              window.location.href = targetUrl;
+            }
+          }
+        });
+      });
+    });
+
+    // Footer Live Pakistan Date & Time Ticker
+    function updateLiveTicker() {
+      const now = new Date();
+      const options = {
+        timeZone: 'Asia/Karachi',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      };
+      const pakistanDateTime = now.toLocaleString('en-US', options);
+      const tickerElement = document.getElementById('live-ticker');
+      if (tickerElement) {
+        tickerElement.innerText = `CURRENT DATE & TIME: ${pakistanDateTime} | Pakistan Standard Time`;
+      }
+    }
+    updateLiveTicker();
+    setInterval(updateLiveTicker, 1000);
+
+    // Follow Us On Instagram Gallery Carousel
+    document.addEventListener('DOMContentLoaded', () => {
+      const galleryPhotos = [
+        {
+          url: 'https://images.pexels.com/photos/869258/pexels-photo-869258.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Climbers ascending a steep snow and ice ridge'
+        },
+        {
+          url: 'https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Jagged snow-covered ice mountain peaks at sunrise'
+        },
+        {
+          url: 'https://images.pexels.com/photos/2398220/pexels-photo-2398220.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'High-altitude base camp pitched on deep snow'
+        },
+        {
+          url: 'https://images.pexels.com/photos/2437299/pexels-photo-2437299.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Mountaineer pushing toward the frozen summit'
+        },
+        {
+          url: 'https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Glacier ice walls and winter alpine terrain'
+        },
+        {
+          url: 'https://images.pexels.com/photos/1687845/pexels-photo-1687845.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Night expedition camp under snowy peaks'
+        }
+      ];
+
+      let currentGalleryIndex = 0;
+      const galleryTrack = document.getElementById('galleryTrack');
+      const prevBtn = document.getElementById('galleryPrevBtn');
+      const nextBtn = document.getElementById('galleryNextBtn');
+
+      if (!galleryTrack || !prevBtn || !nextBtn) return;
+
+      function getVisibleCount() {
+        if (window.innerWidth < 576) return 1;
+        if (window.innerWidth < 992) return 2;
+        return 4;
+      }
+
+      function renderGallery() {
+        const visibleCount = getVisibleCount();
+        galleryTrack.innerHTML = '';
+
+        for (let i = 0; i < visibleCount; i++) {
+          const photoIndex = (currentGalleryIndex + i) % galleryPhotos.length;
+          const photo = galleryPhotos[photoIndex];
+
+          const item = document.createElement('div');
+          item.className = 'gallery-item';
+          item.innerHTML = `
+            <img src="${photo.url}" alt="${photo.caption}" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x650/0284c7/ffffff?text=Alpine+Ascents'">
+            <div class="gallery-caption">${photo.caption}</div>
+          `;
+          galleryTrack.appendChild(item);
+        }
+      }
+
+      prevBtn.addEventListener('click', () => {
+        currentGalleryIndex = (currentGalleryIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+        renderGallery();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        currentGalleryIndex = (currentGalleryIndex + 1) % galleryPhotos.length;
+        renderGallery();
+      });
+
+      window.addEventListener('resize', renderGallery);
+      renderGallery();
+    });
+
+    const peaks = [
+      { name: "Mera Peak", tag: "Beginner-Friendly", difficulty: 3, fitness: 2, altitude: "6,476 m", description: "Mera Peak is a popular first high-altitude summit. Its long snow slopes offer an introduction to mountaineering, with wide views of several major Himalayan peaks.", challenge: "The main challenge is altitude and endurance. Climbers need steady fitness, acclimatization, and basic crampon and ice-axe skills.", image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" },
+      { name: "Island Peak", tag: "Intermediate Climb", difficulty: 4, fitness: 3, altitude: "6,189 m", description: "Island Peak rises above the Imja Valley and is a classic climbing objective for trekkers moving into technical mountaineering.", challenge: "The summit section includes glacier travel, fixed ropes, a steep headwall, and a narrow exposed ridge.", image: "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=85" },
+      { name: "Ama Dablam", tag: "Expert Expedition", difficulty: 5, fitness: 5, altitude: "6,812 m", description: "Ama Dablam is known for its dramatic ridgelines and striking pyramid shape. It is a demanding technical expedition.", challenge: "Steep rock, snow and ice climbing, exposed ridges, and sustained high-altitude movement require strong technical experience.", image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" },
+      { name: "Everest Base Camp", tag: "Classic Trek", difficulty: 3, fitness: 2, altitude: "5,364 m", description: "The route passes through Sherpa villages, suspension bridges, and high valleys to the foot of Mount Everest.", challenge: "No technical climbing is required, but long walking days, steep trails, cold weather, and altitude make acclimatization essential.", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85" },
+      { name: "Gokyo Lakes", tag: "Scenic Trek", difficulty: 3, fitness: 2, altitude: "Up to 5,357 m", description: "This beautiful route visits turquoise glacial lakes and the Gokyo viewpoint, with sweeping views of Everest and neighboring peaks.", challenge: "The difficulty comes from remote trails, high elevation, and the climb to Gokyo Ri rather than technical climbing.", image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" },
+      { name: "Lobuche Peak", tag: "Advanced Climb", difficulty: 4, fitness: 4, altitude: "6,119 m", description: "Lobuche East is a popular but demanding trekking peak near the Everest Base Camp route, with impressive views across the Khumbu.", challenge: "Expect steep snow and ice, exposed sections, and a physically demanding summit push at high altitude.", image: "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=900&q=85" },
+      { name: "Manaslu", tag: "Major Expedition", difficulty: 5, fitness: 5, altitude: "8,163 m", description: "The world's eighth-highest mountain is a serious expedition with a remote approach, glacier travel, and multiple high camps.", challenge: "Extreme altitude, crevasses, changing weather, and avalanche exposure demand previous expedition experience and careful planning.", image: "https://media.app.viewnepaltreks.com/uploads/fullbanner/m3.webp" },
+      { name: "Mount Everest", tag: "Extreme Expedition", difficulty: 5, fitness: 5, altitude: "8,849 m", description: "The highest mountain on Earth is a major expedition objective requiring extensive preparation, a skilled team, and a long acclimatization schedule.", challenge: "The Khumbu Icefall, extreme altitude, severe cold, high camps, and unpredictable weather make this an elite-level undertaking.", image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85" },
+      { name: "Cho Oyu", tag: "Advanced 8,000er", difficulty: 5, fitness: 5, altitude: "8,188 m", description: "Cho Oyu is the sixth-highest mountain in the world and a major high-altitude expedition in the Himalayas.", challenge: "The primary demands are extreme altitude, long days on snow and ice, crevasse navigation, and sustained expedition fitness.", image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" },
+      { name: "Lhotse", tag: "Expert Expedition", difficulty: 5, fitness: 5, altitude: "8,516 m", description: "Lhotse shares much of the Everest approach and rises to a steep, imposing summit above the South Col.", challenge: "Climbers face extreme altitude, steep snow and ice, exposed high camps, and a demanding summit couloir.", image: "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=85" },
+      { name: "Makalu", tag: "Technical Expedition", difficulty: 5, fitness: 5, altitude: "8,485 m", description: "Makalu is a striking pyramid-shaped 8,000-meter peak known for its remote setting and technical character.", challenge: "Steep exposed terrain, difficult route-finding, high winds, and extreme altitude make it a serious mountaineering objective.", image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" },
+      { name: "Dhaulagiri", tag: "Extreme Expedition", difficulty: 5, fitness: 5, altitude: "8,167 m", description: "Dhaulagiri is a vast Himalayan massif with a demanding approach and a reputation for serious expedition conditions.", challenge: "Avalanche-prone slopes, glaciated terrain, remote camps, and severe weather require advanced expedition skills.", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85" },
+      { name: "Annapurna I", tag: "Expert Expedition", difficulty: 5, fitness: 5, altitude: "8,091 m", description: "Annapurna I is a formidable 8,000-meter mountain with dramatic ridges and a challenging high-altitude environment.", challenge: "Serious avalanche exposure, steep snow and ice, and rapidly changing weather make this a highly demanding expedition.", image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" },
+      { name: "Pumori", tag: "Advanced Climb", difficulty: 5, fitness: 4, altitude: "7,161 m", description: "Pumori stands close to Everest and is admired for its elegant pyramid profile and spectacular views over the Khumbu.", challenge: "The route involves steep snow and ice, exposed ridges, and technical climbing at significant altitude.", image: "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=900&q=85" },
+      { name: "Baruntse", tag: "Technical Climb", difficulty: 4, fitness: 4, altitude: "7,129 m", description: "Baruntse is a beautiful high Himalayan peak between the Hinku and Barun valleys, often chosen by experienced climbers.", challenge: "A demanding summit ridge, crevasses, steep snow slopes, and high-altitude conditions call for solid alpine skills.", image: "https://images.squarespace-cdn.com/content/v1/55d729cfe4b00ab3960e7989/1558822517256-OGMGOLK0LEH0N3YVNNWG/18148822553_6a008ec908_o.jpg" },
+      { name: "Himlung Himal", tag: "Advanced Expedition", difficulty: 4, fitness: 4, altitude: "7,126 m", description: "Himlung Himal is a remote 7,000-meter peak in the Nepal Himalaya, offering a serious expedition experience.", challenge: "The climb requires glacier travel, snow and ice techniques, multiple camps, and strong acclimatization at high altitude.", image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85" }
+    ];
+
+    const stars = n => "★".repeat(n) + "☆".repeat(5 - n);
+    document.getElementById("peakCards").innerHTML = peaks.map((p, i) => `
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="peak-card">
+          <div class="peak-image"><img src="${p.image}" alt="${p.name} snowy Himalayan mountain" loading="lazy"></div>
+          <div class="peak-content">
+            <span class="peak-tag">${p.tag}</span>
+            <h3>${p.name}</h3>
+            <p><strong>Difficulty:</strong> <span class="stars">${stars(p.difficulty)}</span> (${p.difficulty}/5)</p>
+            <p><strong>Fitness level:</strong> ${p.fitness}/5</p>
+            <p><strong>Elevation:</strong> ${p.altitude}</p>
+            <button type="button" class="details-btn" data-bs-toggle="modal" data-bs-target="#peakModal${i}">View Details</button>
+          </div>
+        </article>
+      </div>
+    `).join("");
+
+    document.getElementById("peakModals").innerHTML = peaks.map((p, i) => `
+      <div class="modal fade" id="peakModal${i}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">${p.name}</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <p><strong>Mountain overview:</strong> ${p.description}</p>
+              <p><strong>Difficulty:</strong> <span class="stars">${stars(p.difficulty)}</span> (${p.difficulty}/5)</p>
+              <p><strong>Required fitness level:</strong> ${p.fitness}/5</p>
+              <p><strong>Elevation:</strong> ${p.altitude}</p>
+              <p><strong>Main climbing challenges:</strong> ${p.challenge}</p>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button></div>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

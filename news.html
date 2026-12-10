@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News | AscentPeak Adventures</title>
+  <link rel="shortcut icon" href="logo1.png" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --primary-sky: #0284c7;
+      --primary-sky-hover: #0369a1;
+      --soft-sky-bg: #e0f2fe;
+    }
+
+    html {
+      scroll-padding-top: 110px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f4f7fb;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ===== Responsive Navbar ===== */
+    .custom-nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .navbar-nav .nav-link {
+      transition: all 0.3s ease-in-out;
+      padding-left: 15px !important;
+      padding-right: 15px !important;
+      color: #fff !important;
+    }
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #0dcaf0 !important;
+    }
+    .dropdown-menu {
+      background-color: #212529 !important;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .dropdown-item {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .dropdown-item:hover {
+      background-color: #0dcaf0 !important;
+      color: #000 !important;
+    }
+
+    @media (max-width: 991.98px) {
+      .custom-nav-container {
+        width: 94% !important;
+        border-radius: 16px !important;
+        padding: 10px 18px !important;
+      }
+      .navbar-collapse {
+        margin-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        padding-top: 10px;
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+      .navbar-nav .dropdown-menu {
+        border: none;
+        padding-left: 15px;
+        background-color: rgba(255, 255, 255, 0.04) !important;
+        border-radius: 8px;
+        margin-bottom: 6px;
+      }
+    }
+    @media (min-width: 992px) {
+      .navbar .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0;
+      }
+    }
+    @media (max-width: 420px) {
+      .navbar-brand span {
+        font-size: 0.92rem !important;
+      }
+      .navbar-brand img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    /* ===== Hero Carousel ===== */
+    .page-carousel-item {
+      position: relative;
+      height: 82vh;
+      min-height: 460px;
+      max-height: 720px;
+      background-color: #0b1320;
+    }
+
+    .page-carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .page-carousel-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 19, 32, 0.85) 0%, rgba(11, 19, 32, 0.32) 55%, rgba(2, 132, 199, 0.18) 100%);
+    }
+
+    .page-carousel-text {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 68px;
+      z-index: 2;
+      color: #ffffff;
+    }
+
+    .page-carousel-text h1,
+    .page-carousel-text h2 {
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .page-carousel-text p {
+      max-width: 620px;
+      color: #e2e8f0;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      text-align: justify;
+    }
+
+    .btn-cyan-pill {
+      background-color: #0284c7;
+      color: #ffffff;
+      font-weight: 600;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-cyan-pill:hover {
+      background-color: #0369a1;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 767px) {
+      .page-carousel-item {
+        height: 68vh;
+        min-height: 400px;
+      }
+
+      .page-carousel-text {
+        bottom: 52px;
+      }
+
+      .page-carousel-text h1,
+      .page-carousel-text h2 {
+        font-size: 1.75rem;
+      }
+    }
+
+    /* ===== News Ticker & Sections (#0284c7 Theme) ===== */
+    .has {
+      background-color: #0284c7;
+      padding-top: 12px;
+      padding-bottom: 12px;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .has2 {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .hasop {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0;
+      display: inline-block;
+      padding-left: 100%;
+      animation: haschal 18s linear infinite;
+    }
+
+    @keyframes haschal {
+      from {
+        transform: translateX(0%);
+      }
+      to {
+        transform: translateX(-100%);
+      }
+    }
+
+    .hasan {
+      background-color: #f4f7fb;
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+
+    .hasan1 {
+      background-color: #0284c7;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 50px;
+      display: inline-block;
+    }
+
+    .hasan2 {
+      color: #0f172a;
+      font-weight: 800;
+      margin-top: 12px;
+      margin-bottom: 5px;
+    }
+
+    .hasan3 {
+      color: #64748b;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .hasan4 {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .hasanop {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .hasan5 {
+      background-color: #0284c7;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      display: inline-block;
+    }
+
+    .hasan6 {
+      color: #64748b;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .hasan7 {
+      color: #0f172a;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hasan8 {
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    .hasan9 {
+      background-color: #0284c7;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      border: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hasan9:hover {
+      background-color: #0369a1;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .hasan10 {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .hasan11 {
+      color: #0f172a;
+      font-weight: 700;
+      margin-top: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hasan12 {
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .hasan13 {
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 4px;
+      margin-bottom: 0;
+    }
+
+    .hasan14 {
+      background-color: #0284c7;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    .hasan15 {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 18px;
+      height: 100%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .hasan15:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(2, 132, 199, 0.16);
+      border-color: #0284c7;
+    }
+
+    .hasan16,
+    .hasan23 {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .hasan17,
+    .hasan24 {
+      color: #64748b;
+      font-size: 12px;
+      margin-top: 14px;
+      margin-bottom: 0;
+    }
+
+    .hasan18,
+    .hasan25 {
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.4;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hasan19,
+    .hasan26 {
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    .hasan20 {
+      background-color: #0284c7;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      border: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hasan20:hover {
+      background-color: #0369a1;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .hasan21 {
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    .hasan22 {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    /* ===== Dispatch & Season Outlook Sections (#0284c7 Theme) ===== */
+    .nova,
+    .nova10 {
+      padding: 36px 0;
+    }
+
+    .nova-badge,
+    .nova11 {
+      background-color: #0284c7;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .nova-heading,
+    .nova12 {
+      font-weight: 800;
+      font-size: 28px;
+      color: #0f172a;
+      margin-top: 12px;
+      margin-bottom: 5px;
+    }
+
+    .nova-sub,
+    .nova13 {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .nova1 {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .nova1:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.14);
+      border-color: #0284c7;
+    }
+
+    .nova2 {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .nova3 {
+      color: #0284c7;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .nova4 {
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 19px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .nova5 {
+      color: #475569;
+      font-size: 13.5px;
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    .nova6,
+    .nova18 {
+      background-color: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nova6:hover,
+    .nova18:hover {
+      background-color: #0369a1;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .nova8,
+    .nova19 {
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    .nova14 {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      height: 100%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .nova14:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.14);
+      border-color: #0284c7;
+    }
+
+    .nova15 {
+      background-color: #0284c7;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .nova16 {
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .nova17 {
+      color: #475569;
+      font-size: 13.5px;
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    /* ===== Instagram Social Showcase Section ===== */
+    .instagram-section {
+      background-color: #ffffff;
+      border-top: 1px solid rgba(2, 132, 199, 0.18);
+      padding: 3.5rem 0;
+      margin-top: 1rem;
+    }
+    .insta-sidebar {
+      border-right: 1px solid rgba(2, 132, 199, 0.25);
+      padding-right: 1.5rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 991.98px) {
+      .insta-sidebar {
+        border-right: none;
+        border-bottom: 1px solid rgba(2, 132, 199, 0.25);
+        padding-right: 0;
+        padding-bottom: 1.25rem;
+        margin-bottom: 1.5rem;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .insta-icon {
+      font-size: 1.5rem;
+      color: #0284c7;
+      line-height: 1;
+    }
+    .insta-label {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0c3559;
+      margin-top: 0.65rem;
+      margin-bottom: 0.2rem;
+    }
+    .insta-handle {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0284c7;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .insta-handle:hover {
+      color: #0369a1;
+      text-decoration: underline;
+    }
+    .gallery-wrapper {
+      position: relative;
+    }
+    .gallery-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 991.98px) {
+      .gallery-track {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 575.98px) {
+      .gallery-track {
+        grid-template-columns: 1fr;
+      }
+    }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4 / 4.3;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      background-color: #e2e8f0;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.8), transparent);
+      color: #ffffff;
+      padding: 1.5rem 0.85rem 0.65rem;
+      font-size: 0.8rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .gallery-item:hover .gallery-caption {
+      opacity: 1;
+    }
+    .carousel-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #0284c7;
+      border-radius: 4px;
+      background-color: #0284c7;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+    }
+    .carousel-nav-btn:hover {
+      background-color: #0369a1;
+      border-color: #0369a1;
+    }
+    .carousel-nav-btn:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+    .carousel-nav-prev {
+      left: 12px;
+    }
+    .carousel-nav-next {
+      right: 12px;
+    }
+
+    /* ===== Responsive Footer Styling ===== */
+    .footer-sky-heading {
+      color: #0284c7 !important;
+      letter-spacing: 0.6px;
+    }
+    .social-icons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      text-decoration: none !important;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .icon-whatsapp { color: #25D366; }
+    .icon-facebook { color: #1877F2; }
+    .icon-instagram { color: #E4405F; }
+    .icon-twitter { color: #1DA1F2; }
+    .icon-youtube { color: #FF0000; }
+
+    .social-icon-btn:hover {
+      transform: translateY(-3px);
+      background-color: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff !important;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+    }
+
+    footer a {
+      transition: color 0.2s ease;
+    }
+    footer a:hover {
+      color: #0284c7 !important;
+      text-decoration: underline !important;
+    }
+    @media (max-width: 767.98px) {
+      footer {
+        text-align: center;
+      }
+      .social-icons-row {
+        justify-content: center;
+      }
+      footer .ratio {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Responsive Navbar ===== -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top my-3">
+    <div class="container custom-nav-container bg-dark rounded-pill px-4 py-2 shadow-lg align-items-center">
+      <a class="navbar-brand d-flex align-items-center text-decoration-none m-0" href="Home.html">
+        <img src="meinlogo1.jpeg" alt="Logo" width="30" height="30" class="me-2 object-fit-contain rounded-circle">
+        <span class="fw-bold fs-6 text-white">AscentPeak <span class="text-info">Adventures</span></span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="Home.html">Home</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="expeditions.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expeditions</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="expeditions.html#overview">Mountaineering Overview</a></li>
+              <li><a class="dropdown-item text-white" href="gear-techniques.html">Gear Techniques</a></li>
+              <li><a class="dropdown-item text-white" href="BOOKTRIP.html">Book Trips</a></li>
+              <li><a class="dropdown-item text-white" href="Blog.html">Blog</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#types">Types &amp; Styles</a></li>
+              <li><a class="dropdown-item text-white" href="mountain.diffulty.html">Mountain Difficulties</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#sheltering">Sheltering</a></li>
+              <li><a class="dropdown-item text-white" href="expeditions.html#hazards">Hazards</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" aria-current="page" href="gallery.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Gallery</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="k2.html">K2 Mountain</a></li>
+              <li><a class="dropdown-item text-white" href="Kangchenjunga.html">Kangchenjunga Mountain</a></li>
+              <li><a class="dropdown-item text-white" href="nangaparbhat.html">Nanga Parbat</a></li>
+              <li><a class="dropdown-item text-white" href="everest.html">Mount Everest</a></li>
+              <li><a class="dropdown-item text-white" href="Gasherbrum.html">Gasherbrum Massif</a></li>
+              <li><a class="dropdown-item text-white" href="latest developements.html">Latest Developments</a></li>
+              <li><a class="dropdown-item text-white" href="news.html">Mountain News</a></li>
+              <li><a class="dropdown-item text-white" href="technology.html">Equipment &amp; Technology</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="about-us.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">About Us</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="GENERAL GUIDELINES.html">General Guidelines</a></li>
+              <li><a class="dropdown-item text-white" href="sitemap.html">SiteMap</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="contact-us.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Contact Us</a>
+            <ul class="dropdown-menu bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="Complain.html">Complain</a></li>
+              <li><a class="dropdown-item text-white" href="Home.html#faq">FAQ</a></li>
+              <li><a class="dropdown-item text-white" href="Complain.html?tab=feedback#feedbackSection">FeedBack</a></li>
+              <li><a class="dropdown-item text-white" href="Registration.html">Registration</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="d-lg-none text-secondary small mt-2 pt-2 border-top border-secondary">
+          <span class="text-white me-1">Visitors:</span> <span class="fw-bold text-info">10,234</span>
+        </div>
+      </div>
+
+      <div class="d-none d-lg-flex align-items-center text-secondary small">
+        <span class="text-white me-1">Visitors:</span> <span class="fw-bold text-info">10,234</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Carousel ===== -->
+  <header>
+    <div id="contactHeroCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#contactHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#contactHeroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#contactHeroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-bs-target="#contactHeroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        <button type="button" data-bs-target="#contactHeroCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+      </div>
+
+      <div class="carousel-inner">
+        <div class="carousel-item active page-carousel-item">
+          <img src="slide1.jpg" alt="Mountain News AscentPeak Adventures" onerror="this.style.display='none'">
+          <div class="page-carousel-shade"></div>
+          <div class="page-carousel-text">
+            <div class="container">
+              <h1 class="display-5 mb-2">DISCOVER NEWS</h1>
+              <p class="mb-3">Discover the newest breakthroughs in mountaineering, from smart climbing equipment and real-time satellite tracking to improved safety systems and newly opened high-altitude routes built for stronger and safer expeditions.</p>
+              <a href="#explore" class="btn btn-cyan-pill">Explore Page</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item page-carousel-item">
+          <img src="slide2.webp" alt="Book a Mountain Expedition" onerror="this.style.display='none'">
+          <div class="page-carousel-shade"></div>
+          <div class="page-carousel-text">
+            <div class="container">
+              <h2 class="display-5 mb-2">BOOK A TRIP</h2>
+              <p class="mb-3">Reserve your spot on structured mountain climbs, seasonal treks, and guided alpine routes.</p>
+              <a href="BOOKTRIP.html" class="btn btn-cyan-pill">Book a Trip</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item page-carousel-item">
+          <img src="slide3.webp" alt="Climber Registration Portal" onerror="this.style.display='none'">
+          <div class="page-carousel-shade"></div>
+          <div class="page-carousel-text">
+            <div class="container">
+              <h2 class="display-5 mb-2">CLIMBER REGISTRATION</h2>
+              <p class="mb-3">Register your climber profile to stay updated on upcoming climbs, preparation guides, and dates.</p>
+              <a href="Registration.html" class="btn btn-cyan-pill">Register Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item page-carousel-item">
+          <img src="slide4.webp" alt="Expeditions and Gear Guidance" onerror="this.style.display='none'">
+          <div class="page-carousel-shade"></div>
+          <div class="page-carousel-text">
+            <div class="container">
+              <h2 class="display-5 mb-2">EXPEDITIONS &amp; GEAR</h2>
+              <p class="mb-3">Check route options, difficulty grades, and equipment tips before your next ascent.</p>
+              <a href="expeditions.html" class="btn btn-cyan-pill">Explore Expeditions</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item page-carousel-item">
+          <img src="slide5.webp" alt="AscentPeak Support Desk" onerror="this.style.display='none'">
+          <div class="page-carousel-shade"></div>
+          <div class="page-carousel-text">
+            <div class="container">
+              <h2 class="display-5 mb-2">FEEDBACK &amp; SUPPORT</h2>
+              <p class="mb-3">Share your feedback, report issues, or connect with our team for guidance.</p>
+              <a href="Complain.html?tab=feedback#feedbackSection" class="btn btn-cyan-pill">Give Feedback</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#contactHeroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#contactHeroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== News Ticker ===== -->
+  <section class="has">
+    <div class="container">
+      <div class="d-flex flex-column flex-sm-row align-items-center gap-2 gap-sm-3">
+        <div class="has2 w-100">
+          <p class="hasop">
+            Winter 2026 &amp; Spring 2027 Karakoram and Himalayan expedition permits are now open for early climber registration.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Headline Report & Regional Route Conditions ===== -->
+  <section class="hasan" id="explore">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <span class="hasan1">ALPINE NEWSROOM</span>
+          <h2 class="hasan2">Latest Expedition Reports &amp; Mountain Updates</h2>
+          <p class="hasan3">Filter stories by region or topic below.</p>
+        </div>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-12 col-lg-8">
+          <div class="hasan4">
+            <img src="news-mountain.webp" class="hasanop" alt="Mountain">
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+              <span class="hasan5">HEADLINE REPORT</span>
+              <p class="hasan6">November 24, 2026 | Karakoram Range, Pakistan</p>
+            </div>
+            <h3 class="hasan7">
+              Late-Autumn High-Pressure Window Enables Safe Ascents Across Baltoro Peaks
+            </h3>
+            <p class="hasan8">
+              A rare five-day clear weather window over northern Pakistan allowed international and local mountaineering teams to complete safe summit pushes and glacier traverses across the Baltoro region before deep winter jet-stream winds arrived.
+            </p>
+            <p class="hasan8 mt-3">
+              Route-fixing teams reported firm snow bridges above 5,400 meters and crisp visibility across Concordia, highlighting how disciplined acclimatization rotations and conservative turnaround times produce safe descents even late in the season.
+            </p>
+            <button type="button" class="hasan9 mt-3" data-bs-toggle="modal" data-bs-target="#headlineReportModal">
+              Read Full Report
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4 mt-4 mt-lg-0">
+          <div class="hasan10">
+            <span class="hasan1">LIVE PEAK STATUS</span>
+            <h4 class="hasan11">Regional Route Conditions</h4>
+
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <p class="hasan12">K2 &amp; Baltoro Glacier</p>
+              <span class="hasan14">Winter Closed</span>
+            </div>
+            <p class="hasan13">
+              Severe ridge winds and -35C base temperatures. Summer 2027 bookings open.
+            </p>
+            <hr>
+
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <p class="hasan12">Everest Base Camp Trail</p>
+              <span class="hasan14">Clear &amp; Cold</span>
+            </div>
+            <p class="hasan13">
+              Crisp morning skies, dry rocky trails, sub-zero nights above Dingboche.
+            </p>
+            <hr>
+
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <p class="hasan12">Nanga Parbat (Diamir Face)</p>
+              <span class="hasan14">Heavy Snow</span>
+            </div>
+            <p class="hasan13">
+              Fresh winter snowfall above 4,500m, technical winter permits monitored.
+            </p>
+            <hr>
+
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <p class="hasan12">Kilimanjaro (Lemosho)</p>
+              <span class="hasan14">Open</span>
+            </div>
+            <p class="hasan13">
+              Stable trail conditions with light afternoon cloud cover on the Shira Plateau.
+            </p>
+            <hr>
+
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <p class="hasan12">Aconcagua (Normal Route)</p>
+              <span class="hasan14">Season Active</span>
+            </div>
+            <p class="hasan13">
+              Basecamp logistics running at Plaza de Mulas, crampons required above 5,500m.
+            </p>
+          </div>
+
+          <div class="hasan10 mt-4">
+            <span class="hasan1">CALENDAR</span>
+            <h4 class="hasan11">Upcoming Departures</h4>
+            <p class="hasan6">January 14, 2027</p>
+            <p class="hasan12 mt-1">Aconcagua 6,961m Summit Expedition</p>
+            <p class="hasan13">Duration: 18 Days | 4 Spots Left</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Headline Modal -->
+  <div class="modal fade" id="headlineReportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Baltoro High-Pressure Window Expedition Report</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="news-mountain.webp" class="hasan22" alt="Baltoro Peaks">
+          <p class="hasan21">
+            Expedition teams operating along the Baltoro Glacier took advantage of a clear weather window to complete high-altitude reconnaissance, supply cache placement, and safe glacier descents. Guides emphasized strict turnaround timings, daily hydration checks, and real-time weather monitoring before teams descended toward lower valleys.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <a href="BOOKTRIP.html" class="btn btn-primary" style="background-color:#0284c7;border-color:#0284c7;">Book a Trip</a>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== News Cards Row 1 (Cards 1 to 3) ===== -->
+  <section class="hasan">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-md-6 col-lg-4 mt-4">
+          <div class="hasan15">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80" class="hasan16" alt="Himalaya">
+            <p class="hasan17">November 18, 2026 | Himalaya</p>
+            <h4 class="hasan18">Spring 2027 Icefall &amp; Fixed-Line Safety Plan Announced</h4>
+            <p class="hasan19">
+              Veteran Sherpa icefall specialists have introduced dual anchor ladder crossings and staggered camp transit schedules to reduce crowding on high Himalayan routes.
+            </p>
+            <button type="button" class="hasan20 mt-3" data-bs-toggle="modal" data-bs-target="#hasanModal1">
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mt-4">
+          <div class="hasan15">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1200&q=80" class="hasan16" alt="Safety Training">
+            <p class="hasan17">November 12, 2026 | Safety &amp; Training</p>
+            <h4 class="hasan18">AscentPeak Opens Winter Glacier &amp; Avalanche Rescue Clinic</h4>
+            <p class="hasan19">
+              Our senior alpine guides are hosting a practical snow stability testing, crevasse pulley hauling, and winter navigation camp for aspiring climbers.
+            </p>
+            <button type="button" class="hasan20 mt-3" data-bs-toggle="modal" data-bs-target="#hasanModal2">
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mt-4">
+          <div class="hasan15">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80" class="hasan16" alt="K2 Mountain">
+            <p class="hasan17">November 08, 2026 | Karakoram</p>
+            <h4 class="hasan18">New Satellite Weather System Launched For K2 &amp; Baltoro Routes</h4>
+            <p class="hasan19">
+              AscentPeak has launched live satellite weather updates and GPS tracking for K2 base camp routes, helping climbers plan safer summit pushes and quick rescue support.
+            </p>
+            <button type="button" class="hasan20 mt-3" data-bs-toggle="modal" data-bs-target="#hasanModal3">
+              Read More
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== News Cards Row 2 (Cards 4 to 6) ===== -->
+  <section class="hasan">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-md-6 col-lg-4 mt-4">
+          <div class="hasan15">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80" class="hasan23" alt="Weather Station">
+            <p class="hasan24">November 04, 2026 | Karakoram</p>
+            <h4 class="hasan25">Automated High-Altitude Weather Station Installed at 6,400m</h4>
+            <p class="hasan26">
+              A solar-heated telemetry station now transmits hourly wind speed, barometric pressure, and temperature readings from high Karakoram ridges.
+            </p>
+            <button type="button" class="hasan20 mt-3" data-bs-toggle="modal" data-bs-target="#hasanModal4">
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mt-4">
+          <div class="hasan15">
+            <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1200&q=80" class="hasan23" alt="Porter Gear">
+            <p class="hasan24">October 27, 2026 | Himalaya</p>
+            <h4 class="hasan25">High-Altitude Porter Gear &amp; Medical Insurance Program Expanded</h4>
+            <p class="hasan26">
+              Expedition partners distributed 250 sets of insulated boots, Category 4 glacier eyewear, and comprehensive rescue coverage for mountain support teams.
+            </p>
+            <button type="button" class="hasan20 mt-3" data-bs-toggle="modal" data-bs-target="#hasanModal5">
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mt-4">
+          <div class="hasan15">
+            <img src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=1200&q=80" class="hasan23" alt="Eco Camp">
+            <p class="hasan24">October 20, 2026 | Karakoram</p>
+            <h4 class="hasan25">Eco-Friendly Base Camp Waste Management Project Started</h4>
+            <p class="hasan26">
+              AscentPeak has started a clean mountain project to collect plastic waste, recycle climbing gear, and keep Baltoro base camps green and safe for future climbers.
+            </p>
+            <button type="button" class="hasan20 mt-3" data-bs-toggle="modal" data-bs-target="#hasanModal6">
+              Read More
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== News Cards Row 3 (Cards 7 to 9) ===== -->
+  <section class="hasan">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-md-6 col-lg-4 mt-4">
+          <div class="hasan15">
+            <img src="https://images.pexels.com/photos/238622/pexels-photo-238622.jpeg?auto=compress&cs=tinysrgb&w=1200" class="hasan16" alt="Alpine Ridge">
+            <p class="hasan17">October 15, 2026 | Himalaya</p>
+            <h4 class="hasan18">Early-Morning Rope &amp; Crampon Drills For Ridge Climbers</h4>
+            <p class="hasan19">
+              Guided teams practicing early-morning ascents have refined team movement speeds, anchor redundancy, and snow-bridge evaluation on exposed ridges.
+            </p>
+            <button type="button" class="hasan20 mt-3" data-bs-toggle="modal" data-bs-target="#hasanModal1">
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mt-4">
+          <div class="hasan15">
+            <img src="https://images.pexels.com/photos/2108831/pexels-photo-2108831.jpeg?auto=compress&cs=tinysrgb&w=1200" class="hasan16" alt="Glacier Clinic">
+            <p class="hasan17">October 09, 2026 | Safety &amp; Training</p>
+            <h4 class="hasan18">Beacon Search &amp; Crevasse Self-Rescue Workshops Expanded</h4>
+            <p class="hasan19">
+              Climbers can now book hands-on sessions covering avalanche transceiver searches, snow probes, and self-arrest techniques before departing for winter peaks.
+            </p>
+            <button type="button" class="hasan20 mt-3" data-bs-toggle="modal" data-bs-target="#hasanModal2">
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mt-4">
+          <div class="hasan15">
+            <img src="https://images.pexels.com/photos/1547813/pexels-photo-1547813.jpeg?auto=compress&cs=tinysrgb&w=1200" class="hasan16" alt="Karakoram Telemetry">
+            <p class="hasan17">October 02, 2026 | Karakoram</p>
+            <h4 class="hasan18">Live Ridge Telemetry &amp; Basecamp Check-In Protocol</h4>
+            <p class="hasan19">
+              Expedition leaders now log hourly location and weather telemetry from high camps to coordinate timely support and safe summit windows.
+            </p>
+            <button type="button" class="hasan20 mt-3" data-bs-toggle="modal" data-bs-target="#hasanModal3">
+              Read More
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Modals 1 to 6 ===== -->
+  <div class="modal fade" id="hasanModal1" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Spring 2027 Icefall &amp; Fixed-Line Safety Plan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80" class="hasan22" alt="Icefall">
+          <p class="hasan21">
+            Veteran Sherpa icefall specialists have introduced dual anchor ladder crossings and staggered camp transit schedules to reduce crowding on high Himalayan routes. Early-morning transit windows help teams cross active ice sections while temperatures remain low and snow bridges are firm.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="hasanModal2" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Winter Glacier &amp; Avalanche Rescue Clinic</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1200&q=80" class="hasan22" alt="Training">
+          <p class="hasan21">
+            Our senior alpine guides are hosting a practical snow stability testing, crevasse pulley hauling, and winter navigation camp for aspiring climbers. Participants practice beacon searches, probing, and rescue hauling under realistic mountain conditions.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="hasanModal3" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">New Satellite Weather System For K2 &amp; Baltoro</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80" class="hasan22" alt="K2">
+          <p class="hasan21">
+            AscentPeak has launched live satellite weather updates and GPS tracking for K2 base camp routes, helping climbers plan safer summit pushes and quick rescue support with hourly ridge forecasts.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="hasanModal4" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Automated Weather Station at 6,400m</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80" class="hasan22" alt="Weather Station">
+          <p class="hasan21">
+            A solar-heated telemetry station now transmits hourly wind speed, barometric pressure, and temperature readings from high Karakoram ridges so expedition leaders can make accurate weather window decisions.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="hasanModal5" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Porter Gear &amp; Medical Insurance Program</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1200&q=80" class="hasan22" alt="Porter Gear">
+          <p class="hasan21">
+            Expedition partners distributed 250 sets of insulated boots, Category 4 glacier eyewear, and comprehensive rescue coverage for mountain support teams to ensure safe and fair high-altitude operations.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="hasanModal6" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Eco-Friendly Base Camp Waste Management</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=1200&q=80" class="hasan22" alt="Eco Camp">
+          <p class="hasan21">
+            AscentPeak has started a clean mountain project to collect plastic waste, recycle climbing gear, and keep Baltoro base camps green and safe for future climbers.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Basecamp & Trail Dispatches ===== -->
+  <section class="nova">
+    <div class="container">
+      <span class="nova-badge">DIRECT FROM CAMP</span>
+      <h2 class="nova-heading">Recent Basecamp &amp; Trail Dispatches</h2>
+      <p class="nova-sub">Short radio and satellite notes sent directly by our expedition leaders and trekking guides from the field.</p>
+
+      <div class="row mt-4">
+        <div class="col-12 mt-4">
+          <div class="nova1">
+            <div class="row align-items-center">
+              <div class="col-12 col-md-4">
+                <img src="https://images.pexels.com/photos/1680140/pexels-photo-1680140.jpeg?auto=compress&cs=tinysrgb&w=1200" class="nova2" alt="Khumbu Camp">
+              </div>
+              <div class="col-12 col-md-8 mt-3 mt-md-0">
+                <p class="nova3">DISPATCH #47 | Namche &amp; Dingboche Sector | Elevation: 4,410m</p>
+                <h4 class="nova4">Clear Morning Skies &amp; Strong Team Acclimatization in Khumbu</h4>
+                <p class="nova5">Our autumn trekking group completed their acclimatization hike up Nangkartshang Peak above Dingboche this morning with clear views of Ama Dablam, Lhotse, and Makalu. Oxygen saturation averages remain above 91% across all team members ahead of the Lobuche push.</p>
+                <a href="gear-techniques.html" class="nova6 mt-2 d-inline-block text-decoration-none">Read Climber Stories</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 mt-4">
+          <div class="nova1">
+            <div class="row align-items-center">
+              <div class="col-12 col-md-4">
+                <img src="https://images.pexels.com/photos/2399840/pexels-photo-2399840.jpeg?auto=compress&cs=tinysrgb&w=1200" class="nova2" alt="Baltoro Trail">
+              </div>
+              <div class="col-12 col-md-8 mt-3 mt-md-0">
+                <p class="nova3">DISPATCH #46 | Skardu &amp; Askole Gateway | Elevation: 3,050m</p>
+                <h4 class="nova4">Trail Maintenance &amp; Solar Charging Shelters Upgraded Along Baltoro Approach</h4>
+                <p class="nova5">Local trail crews have reinforced wooden footbridges and stone campsites between Jhola and Paiju ahead of next summer's K2 and Broad Peak trekking season. New solar charging points at major camps will also help trekkers reduce battery waste.</p>
+                <a href="latest developements.html" class="nova6 mt-2 d-inline-block text-decoration-none">See Latest Developments</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Global Climbing Season Outlook ===== -->
+  <section class="nova10">
+    <div class="container">
+      <span class="nova11">PLANNING AHEAD</span>
+      <h2 class="nova12">2026 – 2027 Global Climbing Season Outlook</h2>
+      <p class="nova13">Key regional windows to help you plan your training and trip registration.</p>
+
+      <div class="row mt-4">
+        <div class="col-12 col-md-6 col-lg-4 mt-4">
+          <div class="nova14">
+            <span class="nova15">Dec - Feb</span>
+            <h4 class="nova16">Andes &amp; East Africa Peak Season</h4>
+            <p class="nova17">Prime weather window for Aconcagua in Argentina, Ecuador's glaciated volcanoes (Cotopaxi &amp; Chimborazo) and dry season ascents on Mount Kilimanjaro.</p>
+            <button type="button" class="nova18 mt-3" data-bs-toggle="modal" data-bs-target="#novaModal4">View Details</button>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mt-4">
+          <div class="nova14">
+            <span class="nova15">Mar - May</span>
+            <h4 class="nova16">Nepal Himalaya Spring Window</h4>
+            <p class="nova17">Pre-monsoon stability opens high routes across Everest, Lhotse, Kangchenjunga, Annapurna, and classic Khumbu trekking circuits.</p>
+            <button type="button" class="nova18 mt-3" data-bs-toggle="modal" data-bs-target="#novaModal5">View Details</button>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mt-4">
+          <div class="nova14">
+            <span class="nova15">Jun - Aug</span>
+            <h4 class="nova16">Karakoram &amp; Northern Peaks</h4>
+            <p class="nova17">Summer climbing season brings optimal conditions for K2, Nanga Parbat, Broad Peak, Gasherbrum ranges, and Denali in Alaska.</p>
+            <button type="button" class="nova18 mt-3" data-bs-toggle="modal" data-bs-target="#novaModal6">View Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Season Modals ===== -->
+  <div class="modal fade" id="novaModal4" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Andes &amp; East Africa Peak Season - Dec to Feb</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="nova19">Prime weather window for Aconcagua in Argentina, Ecuador's glaciated volcanoes (Cotopaxi &amp; Chimborazo) and dry season ascents on Mount Kilimanjaro. Early booking helps secure structured acclimatization schedules and experienced lead guides.</p>
+        </div>
+        <div class="modal-footer">
+          <a href="BOOKTRIP.html" class="btn btn-primary" style="background-color:#0284c7;border-color:#0284c7;">Book a Trip</a>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="novaModal5" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Nepal Himalaya Spring Window - Mar to May</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="nova19">Pre-monsoon stability opens high routes across Everest, Lhotse, Kangchenjunga, Annapurna, and classic Khumbu trekking circuits. Climbers benefit from clear mornings and organized route-fixing support.</p>
+        </div>
+        <div class="modal-footer">
+          <a href="BOOKTRIP.html" class="btn btn-primary" style="background-color:#0284c7;border-color:#0284c7;">Book a Trip</a>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="novaModal6" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Karakoram &amp; Northern Peaks - Jun to Aug</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="nova19">Summer climbing season brings optimal conditions for K2, Nanga Parbat, Broad Peak, Gasherbrum ranges, and Denali in Alaska. Longer daylight hours and coordinated high-camp logistics support safe summit windows.</p>
+        </div>
+        <div class="modal-footer">
+          <a href="BOOKTRIP.html" class="btn btn-primary" style="background-color:#0284c7;border-color:#0284c7;">Book a Trip</a>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Instagram Social Showcase Section (Above Footer) ===== -->
+  <section class="instagram-section" aria-label="Instagram Gallery">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-12 col-lg-2">
+          <div class="insta-sidebar">
+            <div>
+              <i class="bi bi-instagram insta-icon" aria-hidden="true"></i>
+              <div class="insta-label">FOLLOW US ON<br class="d-none d-lg-inline"> INSTAGRAM</div>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="insta-handle">@AscentPeak Adventures</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-10">
+          <div class="gallery-wrapper">
+            <button type="button" class="carousel-nav-btn carousel-nav-prev" id="galleryPrevBtn" aria-label="Previous photos">
+              <i class="bi bi-chevron-left fs-5"></i>
+            </button>
+
+            <div class="gallery-track" id="galleryTrack"></div>
+
+            <button type="button" class="carousel-nav-btn carousel-nav-next" id="galleryNextBtn" aria-label="Next photos">
+              <i class="bi bi-chevron-right fs-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Responsive Footer ===== -->
+  <footer class="bg-dark text-white pt-5 pb-3">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Our Journey</h5>
+          <p class="small text-white mb-4">
+            AscentPeak Adventures began with a passion to conquer the highest peaks and share professional mountaineering knowledge worldwide. We connect climbers with safe trails, expert training, and real-time tracking solutions.
+          </p>
+
+          <div class="footer-follow-box">
+            <h6 class="text-uppercase fw-bold mb-3 footer-sky-heading">Follow This Accounts</h6>
+            <div class="social-icons-row">
+              <a href="https://wa.me/923272511789" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-whatsapp" aria-label="WhatsApp" title="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-facebook" aria-label="Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-instagram" aria-label="Instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-twitter" aria-label="Twitter" title="Twitter">
+                <i class="fa-brands fa-twitter"></i>
+              </a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn icon-youtube" aria-label="YouTube" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Quick Links</h5>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="Home.html" class="text-decoration-none text-white">Home</a></li>
+            <li class="mb-2"><a href="expeditions.html" class="text-decoration-none text-white">Expeditions</a></li>
+            <li class="mb-2"><a href="gallery.html" class="text-decoration-none text-white">Gallery</a></li>
+            <li class="mb-2"><a href="about-us.html" class="text-decoration-none text-white">About Us</a></li>
+            <li class="mb-2"><a href="contact-us.html" class="text-decoration-none text-white">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h5 class="text-uppercase fw-bold mb-3 footer-sky-heading">Contact Us &amp; Location</h5>
+          <p class="small text-white mb-1"><strong>Phone:</strong> <a href="https://wa.me/923272511789" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-white">+92 3272511789</a></p>
+          <p class="small text-white mb-1"><strong>Email:</strong> <a href="mailto:ascentpeakadventure123@gmail.com" class="text-decoration-none text-white">ascentpeakadventure123@gmail.com</a></p>
+          <p class="small text-white mb-2"><strong>Location:</strong> Aptech Scheme 33, Karachi</p>
+          <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm mt-2">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.664448557545!2d67.1325!3d24.9121!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDU0JzQzLjYiTiA2N8KwMDcnNTcuMCJF!5e0!3m2!1sen!2spk!4v1620000000000!5m2!1sen!2spk" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-12">
+          <hr class="border-secondary my-3">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <h6 class="text-info fw-bold text-uppercase mb-0">Sub Pages:</h6>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="sitemap.html" class="text-decoration-none text-light small">Sitemap</a>
+              <a href="timeline-details.html" class="text-decoration-none text-light small">Timeline Details</a>
+              <a href="gear-techniques.html" class="text-decoration-none text-light small">Gear &amp; Techniques</a>
+              <a href="latest developements.html" class="text-decoration-none text-light small">Latest Developments</a>
+              <a href="GENERAL GUIDELINES.html" class="text-decoration-none text-light small">General Guidelines</a>
+              <a href="Blog.html" class="text-decoration-none text-light small">Blog</a>
+              <a href="mountain.diffulty.html" class="text-decoration-none text-light small">Mountain Difficulties</a>
+              <a href="BOOKTRIP.html" class="text-decoration-none text-light small">Book a Trip</a>
+              <a href="Registration.html" class="text-decoration-none text-light small">Registration</a>
+              <a href="Complain.html?tab=feedback#feedbackSection" class="text-decoration-none text-light small">Feedback</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-secondary my-4">
+
+      <div class="row align-items-center">
+        <div class="col-12 col-md-6 text-center text-md-start small text-white mb-2 mb-md-0">
+          <span id="live-ticker">Loading Live Time...</span>
+        </div>
+        <div class="col-12 col-md-6 text-center text-md-end small text-info">
+          Branch: <span class="fw-bold text-white">Scheme 33 Campus</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Desktop par main dropdown parent link par click karne se uska page khulega
+    document.querySelectorAll('.navbar .nav-link.dropdown-toggle').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (window.innerWidth >= 992) {
+          const targetUrl = this.getAttribute('href');
+          if (targetUrl && targetUrl !== '#') {
+            window.location.href = targetUrl;
+          }
+        }
+      });
+    });
+
+    // Footer Live Pakistan Date & Time Ticker
+    function updateLiveTicker() {
+      const now = new Date();
+      const options = {
+        timeZone: 'Asia/Karachi',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      };
+      const pakistanDateTime = now.toLocaleString('en-US', options);
+      const tickerElement = document.getElementById('live-ticker');
+      if (tickerElement) {
+        tickerElement.innerText = `CURRENT DATE & TIME: ${pakistanDateTime} | Pakistan Standard Time`;
+      }
+    }
+    updateLiveTicker();
+    setInterval(updateLiveTicker, 1000);
+
+    // Follow Us On Instagram Gallery Carousel
+    document.addEventListener('DOMContentLoaded', () => {
+      const galleryPhotos = [
+        {
+          url: 'https://images.pexels.com/photos/869258/pexels-photo-869258.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Climbers ascending a steep snow and ice ridge'
+        },
+        {
+          url: 'https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Jagged snow-covered ice mountain peaks at sunrise'
+        },
+        {
+          url: 'https://images.pexels.com/photos/2398220/pexels-photo-2398220.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'High-altitude base camp pitched on deep snow'
+        },
+        {
+          url: 'https://images.pexels.com/photos/2437299/pexels-photo-2437299.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Mountaineer pushing toward the frozen summit'
+        },
+        {
+          url: 'https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Glacier ice walls and winter alpine terrain'
+        },
+        {
+          url: 'https://images.pexels.com/photos/1687845/pexels-photo-1687845.jpeg?auto=compress&cs=tinysrgb&w=800',
+          caption: 'Night expedition camp under snowy peaks'
+        }
+      ];
+
+      let currentGalleryIndex = 0;
+      const galleryTrack = document.getElementById('galleryTrack');
+      const prevBtn = document.getElementById('galleryPrevBtn');
+      const nextBtn = document.getElementById('galleryNextBtn');
+
+      if (!galleryTrack || !prevBtn || !nextBtn) return;
+
+      function getVisibleCount() {
+        if (window.innerWidth < 576) return 1;
+        if (window.innerWidth < 992) return 2;
+        return 4;
+      }
+
+      function renderGallery() {
+        const visibleCount = getVisibleCount();
+        galleryTrack.innerHTML = '';
+
+        for (let i = 0; i < visibleCount; i++) {
+          const photoIndex = (currentGalleryIndex + i) % galleryPhotos.length;
+          const photo = galleryPhotos[photoIndex];
+
+          const item = document.createElement('div');
+          item.className = 'gallery-item';
+          item.innerHTML = `
+            <img src="${photo.url}" alt="${photo.caption}" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x650/0284c7/ffffff?text=Alpine+Ascents'">
+            <div class="gallery-caption">${photo.caption}</div>
+          `;
+          galleryTrack.appendChild(item);
+        }
+      }
+
+      prevBtn.addEventListener('click', () => {
+        currentGalleryIndex = (currentGalleryIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+        renderGallery();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        currentGalleryIndex = (currentGalleryIndex + 1) % galleryPhotos.length;
+        renderGallery();
+      });
+
+      window.addEventListener('resize', renderGallery);
+      renderGallery();
+    });
+  </script>
+</body>
+</html>
